@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Tickets de Venta</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body ng-app="miApp" ng-controller="VentaController">
+    <div class="container py-5">
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="card shadow-custom p-4">
+                    <h4 class="mb-4 text-primary"><i class="bi bi-receipt-cutoff me-2"></i>Captura de Venta</h4>
+
+                    <form id="ticketForm" ng-submit="generarTicket($event)">
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-7">
+                                <label for="cliente" class="form-label fw-semibold">Nombre del Cliente</label>
+                                <input ng-model="venta.cliente" type="text" class="form-control" id="cliente"
+                                    placeholder="Ej. Juan Pérez" required>
+                            </div>
+                            <div class="col-md-5">
+                                <label for="rfc" class="form-label fw-semibold">RFC</label>
+                                <input ng-model="venta.rfc" type="text" class="form-control" id="rfc"
+                                    placeholder="Ej. XAXX010101000" pattern="[A-Z&Ña-z&ñ]{3,4}[0-9]{6}[A-Za-z0-9]{3}"
+                                    title="Ingrese un RFC válido" required>
+                            </div>
+                        </div>
+
+                        <div class="card bg-light border-0 p-3 mb-4">
+                            <h6 class="mb-3 text-secondary fw-bold">Agregar Producto a la Lista</h6>
+                            <div class="row g-2 align-items-end">
+                                <div class="col-md-5">
+                                    <label for="producto" class="form-label small text-muted">
+                                        Descripción / Producto</label>
+                                    <select ng-model="detalleVentaNuevo.producto"
+                                        ng-options="prod as prod.nombre for prod in productos"
+                                        ng-change="verificarSeleccion()" class="form-control form-control-sm">
+                                        <option value="">-- Elige un producto --</option>
+                                    </select>
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <label for="prodCant" class="form-label small text-muted">Cantidad</label>
+                                    <input ng-model="detalleVentaNuevo.cantidad" type="number"
+                                        class="form-control form-control-sm" id="prodCant" min="1" value="1">
+                                </div>
+                                <div class="col-6 col-md-2">
+                                    <label for="prodPrecio" class="form-label small text-muted">PU</label>
+                                    <input type="number" ng-value="detalleVentaNuevo.producto.precio"
+                                        class="form-control form-control-sm" id="prodPrecio" min="0" step="0.01"
+                                        placeholder="0.00" disabled>
+                                </div>
+                                <div class="col-md-2">
+                                    <button type="button" class="btn btn-dark btn-sm w-100"
+                                        ng-click="agregarProducto()">
+                                        <i class="bi bi-plus-lg"></i> Añadir
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Productos en el Carrito</label>
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Descripción</th>
+                                            <th>Cant.</th>
+                                            <th>P. Unit</th>
+                                            <th>Importe</th>
+                                            <th class="text-center">Acción</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="listaProductosForm">
+                                        <tr ng-if="!venta.detalles.length">
+                                            <td colspan="5" class="text-center text-muted py-3">
+                                                No hay productos agregados.
+                                            </td>
+                                        </tr>
+                                        <tr ng-repeat="ventaDetalle in venta.detalles">
+                                            <td>{{ventaDetalle.producto.nombre}}</td>
+                                            <td>{{ventaDetalle.cantidad}}</td>
+                                            <td>{{ventaDetalle.producto.precio | currency }}</td>
+                                            <td class="fw-semibold">
+                                                {{ventaDetalle.importe | currency }}
+                                            </td>
+                                            <td class="text-center">
+                                                <button type="button" class="btn btn-sm btn-outline-danger border-0"
+                                                    ng-click="eliminarProducto($index)">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg shadow-sm">
+                                <i class="bi bi-file-earmark-spreadsheet me-2"></i>Generar Ticket de Venta
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-5" ng-if="muestraTicket">
+                <div class="sticky-top" style="top: 24px;">
+                    <h5 class="mb-3 text-muted text-center text-lg-start"><i class="bi bi-eye me-2"></i>Vista Previa del
+                        Ticket</h5>
+
+                    <div class="ticket-box" id="ticketVenta">
+                        <div class="ticket-header">
+                            <img src="assets/images/logo_soriana.png" class="img-fluid" alt="Logo Soriana">
+                            <small class="text-muted">Av. Principal #123, Centro</small><br>
+                            <small class="text-muted" id="ticketFecha">
+                                Fecha: {{ venta.fecha | date:'dd/MM/yyyy'}}
+                            </small>
+                        </div>
+
+                        <div class="mb-3 small">
+                            <strong>CLIENTE:</strong> <span id="tCliente">{{venta.cliente}}</span><br>
+                            <strong>RFC:</strong> <span id="tRfc">{{venta.rfc}}</span>
+                        </div>
+
+                        <table class="w-100 table-ticket">
+                            <thead>
+                                <tr class="border-bottom border-dark">
+                                    <th style="width: 15%;">Cant</th>
+                                    <th style="width: 50%;">Desc.</th>
+                                    <th style="width: 35%; text-align: right;">Importe</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ticketArticulos">
+                                <tr ng-if="!venta.detalles.length">
+                                    <td colspan="3" class="text-center text-muted py-3">El ticket está vacío</td>
+                                </tr>
+                                <tr ng-repeat="ventaDetalle in venta.detalles">
+                                    <td style="width: 15%;">{{ventaDetalle.cantidad}}</td>
+                                    <td style="width: 50%;">{{ventaDetalle.producto.nombre}}</td>
+                                    <td style="width: 35%; text-align: right;">{{ventaDetalle.importe | currency}}</th>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="ticket-total d-flex justify-content-between">
+                            <span>TOTAL A PAGAR:</span>
+                            <span id="ticketTotalVal">{{ venta.total | currency}}</span>
+                        </div>
+
+                        <div class="text-center mt-4 small">
+                            <p class="m-0">¡Gracias por su compra!</p>
+                            <small class="text-muted">Este no es un comprobante fiscal válido</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "/Y80Cv9Hwqg=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\eredv\\OneDrive\\Documentos\\TR Network\\GenJun\\Proyectos\\P04R01_APIBasica_EEVG\\GenJunAPI\\GenJunAPI.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\eredv\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.8\\microsoft.aspnetcore.openapi.10.0.8.nupkg.sha512",
+    "C:\\Users\\eredv\\.nuget\\packages\\microsoft.openapi\\2.0.0\\microsoft.openapi.2.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}

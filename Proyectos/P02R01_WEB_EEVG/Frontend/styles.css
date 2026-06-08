@@ -1,0 +1,120 @@
+body {
+    background-color: #f4f6f9;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+}
+
+.shadow-custom {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.ticket-box {
+    background-color: #ffffff;
+    border: 1px dashed #ccc;
+    border-radius: 4px;
+    padding: 20px;
+    font-family: 'Courier New', Courier, monospace;
+    max-width: 450px;
+    margin: 0 auto;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.ticket-header {
+    text-align: center;
+    border-bottom: 1px dashed #000;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.ticket-total {
+    border-top: 1px dashed #000;
+    border-bottom: 1px dashed #000;
+    padding: 8px 0;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.table-ticket th,
+.table-ticket td {
+    padding: 4px 0;
+    font-size: 14px;
+}
+
+@media print {
+    /* 1. Ocultar absolutamente todo el sitio web menos el contenedor del ticket */
+    body * {
+        visibility: hidden;
+    }
+
+    /* 2. Configurar la hoja para que sea una tira de ticketera continua sin márgenes */
+    @page {
+        size: auto;
+        margin: 0; /* Quita los encabezados del navegador como la fecha y la URL */
+    }
+
+    /* 3. Forzar a que solo tu caja de ticket sea visible y se posicione al inicio */
+    #ticketVenta, #ticketVenta * {
+        visibility: visible;
+    }
+
+    #ticketVenta {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        max-width: 76mm; /* Ajuste óptimo para impresoras térmicas de 80mm */
+        margin: 0;
+        padding: 8mm 5mm; /* Márgenes internos limpios para el papel de ticket */
+        background: #fff;
+        box-shadow: none;
+    }
+
+    /* 4. Corregir el logotipo para impresión (evita el salto que causaba img-fluid) */
+    #ticketVenta .ticket-header img {
+        display: block !important;
+        max-width: 150px !important; /* Forzamos un tamaño físico real en lugar de % */
+        height: auto !important;
+        margin: 0 auto 10px auto !important;
+    }
+
+    /* 5. Corregir el Total a Pagar (Bootstrap d-flex rompe los saltos de página) */
+    #ticketVenta .ticket-total {
+        display: block !important; /* Desactivamos flexbox para la impresora */
+        width: 100% !important;
+        margin-top: 15px !important;
+        border-top: 1px dashed #000; /* Línea de corte punteada clásica */
+        border-bottom: 1px dashed #000;
+        padding: 5px 0 !important;
+    }
+
+    /* Forzamos a que el texto del total se comporte como extremos alineados sin flex */
+    #ticketVenta .ticket-total span:first-child {
+        float: left;
+        font-weight: bold;
+    }
+    #ticketVenta .ticket-total span:last-child {
+        float: right;
+        font-weight: bold;
+    }
+
+    /* Limpiamos los floats para que el texto de agradecimiento no se encime */
+    #ticketVenta .ticket-total::after {
+        content: "";
+        display: table;
+        clear: both;
+    }
+
+    /* 6. Evitar rotundamente que el navegador meta un salto de página dentro de los bloques */
+    #ticketVenta .ticket-header,
+    #ticketVenta table,
+    #ticketVenta tr,
+    #ticketVenta .ticket-total,
+    #ticketVenta .text-center {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+}
