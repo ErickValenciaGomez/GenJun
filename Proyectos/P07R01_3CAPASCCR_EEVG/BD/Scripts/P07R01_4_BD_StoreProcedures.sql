@@ -19,7 +19,7 @@ CREATE OR ALTER PROCEDURE dbo.Insert_Camion
 	@UrlFoto VARCHAR(255)
 AS
 BEGIN
-	SET NOCOUNT ON;
+	--SET NOCOUNT ON;
 	BEGIN TRY
 		BEGIN TRANSACTION;
 
@@ -72,7 +72,7 @@ CREATE OR ALTER PROCEDURE dbo.Update_Camion
 	@UrlFoto VARCHAR(255)
 AS
 BEGIN
-	SET NOCOUNT ON;
+	--SET NOCOUNT ON;
 	BEGIN TRY
 		BEGIN TRANSACTION;
 			UPDATE dbo.Camiones
@@ -141,10 +141,10 @@ CREATE OR ALTER PROCEDURE dbo.Insert_Chofer
 	@FechaNacimiento DATE,
 	@Licencia VARCHAR(255),
 	@Disponibilidad BIT,
-	@FechaRegistro DATETIME
+	@UrlFoto VARCHAR(255)
 AS
 BEGIN
-	SET NOCOUNT ON;
+	--SET NOCOUNT ON;
 	BEGIN TRY
 		BEGIN TRANSACTION;
 		
@@ -152,9 +152,9 @@ BEGIN
 			THROW 5001, 'Ya existe un chofer con esa licencia', 1;
 
 		INSERT INTO dbo.Choferes
-		(Nombre, ApPaterno, ApMaterno, Telefono, FechaNacimiento, Licencia, Disponibilidad, FechaRegistro)
+		(Nombre, ApPaterno, ApMaterno, Telefono, FechaNacimiento, Licencia, Disponibilidad, UrlFoto)
 		VALUES
-		(@Nombre, @ApPaterno, @ApMaterno, @Telefono, @FechaNacimiento, @Licencia, @Disponibilidad, @FechaRegistro);
+		(@Nombre, @ApPaterno, @ApMaterno, @Telefono, @FechaNacimiento, @Licencia, @Disponibilidad, @UrlFoto);
 
 		COMMIT TRANSACTION;
 		SELECT 'Chofer insertado correctamente' AS Mensaje;
@@ -196,7 +196,7 @@ CREATE OR ALTER PROCEDURE dbo.Update_Chofer
 	@Disponibilidad BIT
 AS
 BEGIN
-	SET NOCOUNT ON;
+	--SET NOCOUNT ON;
 
 	BEGIN TRY
 		BEGIN TRANSACTION;
@@ -253,19 +253,18 @@ CREATE OR ALTER PROCEDURE dbo.Insert_Ruta
 	@FechaSalida DATETIME,
 	@FechaLlegada DATETIME,
 	@ATiempo BIT,
-	@Distancia FLOAT,
-	@FechaRegistro DATETIME
+	@Distancia FLOAT
 AS
 BEGIN
-	SET NOCOUNT ON;
+	--SET NOCOUNT ON;
 	BEGIN TRY
 		BEGIN TRANSACTION;
 
 		IF EXISTS(SELECT 1 FROM dbo.Rutas WHERE IdChofer = @IdChofer AND IdCamion = @IdCamion)
 			THROW 5001, 'Ya existe esa ruta', 1;
 
-		INSERT INTO dbo.Rutas(IdChofer, IdCamion, Origen, Destino, FechaSalida, FechaLlegada, ATiempo, Distancia, FechaRegistro)
-		VALUES (@IdChofer, @IdCamion, @Origen, @Destino, @FechaSalida, @FechaLlegada, @ATiempo, @Distancia, @FechaRegistro);
+		INSERT INTO dbo.Rutas(IdChofer, IdCamion, Origen, Destino, FechaSalida, FechaLlegada, ATiempo, Distancia)
+		VALUES (@IdChofer, @IdCamion, @Origen, @Destino, @FechaSalida, @FechaLlegada, @ATiempo, @Distancia);
 
 		COMMIT TRANSACTION;
 		SELECT 'Ruta insertada correctamente' AS Mensaje;
@@ -310,7 +309,7 @@ CREATE OR ALTER PROCEDURE dbo.Update_Ruta
 	@FechaRegistro DATETIME
 AS
 BEGIN
-	SET NOCOUNT ON;
+	--SET NOCOUNT ON;
 	BEGIN TRY
 		BEGIN TRANSACTION;
 

@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="CamionesWeb/CamionesWeb.csproj" Id="faca3d9d-356d-4f90-aad9-99d102b5b8f6" />
+  <Project Path="CapaDatos/CapaDatos.csproj" Id="cdcc8c17-30ca-4c99-b04f-897df555dfc2" />
+  <Project Path="CapaEntidades/CapaEntidades.csproj" Id="aa248f84-8c03-47cb-83ee-9552b0f6dcbe" />
+  <Project Path="CapaNegocios/CapaNegocios.csproj" Id="f0ed198e-baae-4c87-9bf2-d7cf96d6d82e" />
+  <Project Path="CapaWindowsForms/CapaWindowsForms.csproj" Id="aa2fd101-5e59-4648-ac34-74820d7c635a" />
+</Solution>

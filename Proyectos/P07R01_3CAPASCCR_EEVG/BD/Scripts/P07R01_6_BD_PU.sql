@@ -22,24 +22,7 @@ SELECT * FROM VWChoferes
 SELECT * FROM VWRutas
 
 
--- Prueba de Store Procedures
-
-EXEC [dbo].[Delete_Camion] @IdCamion = NULL GO
-EXEC [dbo].[Delete_Chofer] @IdChofer = NULL GO
-EXEC [dbo].[Delete_Ruta] @IdRuta = NULL GO
-EXEC [dbo].[Existe_Licencia] @Licencia = NULL GO
-EXEC [dbo].[Existe_Matricula] @Matricula = NULL GO
-EXEC [dbo].[Insert_Camion] @Matricula = NULL, @TipoCamion = NULL, @Modelo = NULL, @Marca = NULL, @Capacidad = NULL, @Kilometraje = NULL, @Disponibilidad = NULL, @UrlFoto = NULL GO
-EXEC [dbo].[Insert_Chofer] @Nombre = NULL, @ApPaterno = NULL, @ApMaterno = NULL, @Telefono = NULL, @FechaNacimiento = NULL, @Licencia = NULL, @Disponibilidad = NULL, @FechaRegistro = NULL GO
-EXEC [dbo].[Insert_Ruta] @IdChofer = NULL, @IdCamion = NULL, @Origen = NULL, @Destino = NULL, @FechaSalida = NULL, @FechaLlegada = NULL, @ATiempo = NULL, @Distancia = NULL, @FechaRegistro = NULL GO
-EXEC [dbo].[Listar_Camiones] @Disponibilidad = NULL GO
-EXEC [dbo].[Obtener_Camion_ID] @IdCamion = NULL GO
-EXEC [dbo].[Select_Camion] @Matricula = NULL GO
-EXEC [dbo].[Select_Chofer] @Disponibilidad = NULL GO
-EXEC [dbo].[Select_Ruta] @IdRuta = NULL GO
-EXEC [dbo].[Select_Rutas_Detalle]  GO
-
-
+-- Prueba de Store Procedures (Generador de llamadas)
 SELECT 
     SCHEMA_NAME(p.schema_id) as SchemaNombre,
     p.name AS NombreProcedimiento,

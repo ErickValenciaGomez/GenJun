@@ -1,0 +1,6 @@
+C:\TRNetwork\GenJun\Proyectos\P07R01_3CAPASCCR_EEVG\Proyecto\GenJunCCR\CapaEntidades\bin\Debug\CapaEntidades.dll
+C:\TRNetwork\GenJun\Proyectos\P07R01_3CAPASCCR_EEVG\Proyecto\GenJunCCR\CapaEntidades\bin\Debug\CapaEntidades.pdb
+C:\TRNetwork\GenJun\Proyectos\P07R01_3CAPASCCR_EEVG\Proyecto\GenJunCCR\CapaEntidades\obj\Debug\CapaEntidades.csproj.AssemblyReference.cache
+C:\TRNetwork\GenJun\Proyectos\P07R01_3CAPASCCR_EEVG\Proyecto\GenJunCCR\CapaEntidades\obj\Debug\CapaEntidades.csproj.CoreCompileInputs.cache
+C:\TRNetwork\GenJun\Proyectos\P07R01_3CAPASCCR_EEVG\Proyecto\GenJunCCR\CapaEntidades\obj\Debug\CapaEntidades.dll
+C:\TRNetwork\GenJun\Proyectos\P07R01_3CAPASCCR_EEVG\Proyecto\GenJunCCR\CapaEntidades\obj\Debug\CapaEntidades.pdb
