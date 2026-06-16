@@ -21,10 +21,12 @@
         <ContentTemplate>
             <div class="menu-page-container">
                 <div class="container">
-                    <div class="menu-title-area">
-                        <span class="menu-subtitle">Choferes</span>
+                    <div id="view-title" class="sticky-top d-flex align-items-center border-bottom border-danger border-3 pb-3 mb-4">
+                        <div class="bg-danger text-white rounded-3 d-flex align-items-center justify-content-center shadow-sm" style="width: 50px; height: 50px;">
+                            <i class="bi bi-person-vcard fs-3"></i>
+                        </div>
+                        <h2 class="display-6 fw-bold text-dark ms-3 mb-0">Choferes</h2>
                     </div>
-
                     <div class="modal fade" id="modalFormulario" tabindex="-1" aria-labelledby="modalFormularioLabel" aria-hidden="true">
                         <div class="modal-dialog modal-dialog-centered">
                             <div class="modal-content border-0 shadow">
@@ -36,7 +38,7 @@
 
                                 <div class="modal-body px-4 pb-4">
                                     <p class="text-muted small mb-4">Complete los campos obligatorios para dar de alta al chofer en el sistema.</p>
-                                    
+
                                     <div>
                                         <asp:HiddenField ID="hfIdChofer" runat="server" Value='<%# Eval("IdChofer") %>' />
                                     </div>
@@ -66,7 +68,7 @@
                                             <asp:TextBox ID="txtFechaNacimiento" runat="server" CssClass="form-control rounded-3" placeholder="Ej. 2024" TextMode="Date"></asp:TextBox>
                                         </div>
                                     </div>
-                                    
+
                                     <div class="mb-3">
                                         <label for="<%=txtLicencia.ClientID%>" class="form-label small fw-bold text-secondary">Licencia</label>
                                         <asp:TextBox ID="txtLicencia" runat="server" CssClass="form-control rounded-3 w-100 mw-100" placeholder="Ej. LIC-A-12345"></asp:TextBox>
@@ -109,7 +111,7 @@
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="filtros">
                         <label>Filtrar por:</label>
                         <asp:DropDownList ID="ddlFiltro" runat="server" AutoPostBack="false">
@@ -151,7 +153,7 @@
 
                                             <div class="row-card-image-wrapper">
                                                 <img
-                                                    src="<%# Eval("UrlFoto") %>" 
+                                                    src="<%# Eval("UrlFoto") %>"
                                                     onerror="this.onerror=null; this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png';"
                                                     class="row-card-image"
                                                     alt="Camión" />
@@ -190,10 +192,10 @@
                                                         <i class="bi bi-trash"></i>
                                                         </asp:LinkButton>
                                                         <div class="button-group">
-                                                </div>
-                                            </div>
+                                                        </div>
+                                                    </div>
 
-                                        </div>
+                                                </div>
                                     </ItemTemplate>
                                 </asp:TemplateField>
                             </Columns>

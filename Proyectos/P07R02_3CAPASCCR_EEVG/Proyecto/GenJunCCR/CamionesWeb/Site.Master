@@ -1,0 +1,81 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="CamionesWeb.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="es">
+<head runat="server">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - Mi aplicación ASP.NET</title>
+
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/modernizr") %>
+    </asp:PlaceHolder>
+
+    <webopt:BundleReference runat="server" Path="~/Content/css" />
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <asp:PlaceHolder runat="server">
+        <%: Styles.Render("~/Content/camionesWeb.css") %>
+    </asp:PlaceHolder>
+    <asp:ContentPlaceHolder ID="PageStyles" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form runat="server">
+        <asp:ScriptManager runat="server">
+            <Scripts>
+                <%--Framework Scripts Obligatorios de tu proyecto--%>
+                <asp:ScriptReference Name="MsAjaxBundle" />
+                <asp:ScriptReference Name="jquery" />
+                <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
+                <asp:ScriptReference Name="WebUIValidation.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebUIValidation.js" />
+                <asp:ScriptReference Name="MenuStandards.js" Assembly="System.Web" Path="~/Scripts/WebForms/MenuStandards.js" />
+                <asp:ScriptReference Name="GridView.js" Assembly="System.Web" Path="~/Scripts/WebForms/GridView.js" />
+                <asp:ScriptReference Name="DetailsView.js" Assembly="System.Web" Path="~/Scripts/WebForms/DetailsView.js" />
+                <asp:ScriptReference Name="TreeView.js" Assembly="System.Web" Path="~/Scripts/WebForms/TreeView.js" />
+                <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
+                <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
+                <asp:ScriptReference Name="WebFormsBundle" />
+            </Scripts>
+        </asp:ScriptManager>
+
+        <div class="app-layout">
+            <nav class="sidebar-gourmet">
+                <a class="sidebar-brand" runat="server" href="~/">Camiones, Choferes y <span>Rutas</span>
+                </a>
+
+                <ul class="sidebar-nav">
+                    <li><a class="nav-link" runat="server" href="~/">Inicio</a></li>
+                    <li><a class="nav-link" runat="server" href="~/About">Acerca de</a></li>
+                    <li><a class="nav-link" runat="server" href="~/Contact">Contacto</a></li>
+                    <li><a class="nav-link" runat="server" href="~/Camiones">Camiones</a></li>
+                    <li><a class="nav-link" runat="server" href="~/Choferes">Choferes</a></li>
+                    <li><a class="nav-link" runat="server" href="~/Rutas">Rutas</a></li>
+                </ul>
+            </nav>
+
+            <div class="main-content-wrapper">
+                <div class="body-content">
+                    <asp:ContentPlaceHolder ID="MainContent" runat="server">
+                    </asp:ContentPlaceHolder>
+                </div>
+
+                <footer>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <p>&copy; <%: DateTime.Now.Year %> - <span class="footer-brand">Camiones, Choferes y Rutas</span></p>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </form>
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/Scripts/bootstrap.js") %>
+        <%: Scripts.Render("~/Scripts/camionesWeb.js") %>
+    </asp:PlaceHolder>
+    <asp:ContentPlaceHolder ID="PageScripts" runat="server">
+    </asp:ContentPlaceHolder>
+</body>
+</html>

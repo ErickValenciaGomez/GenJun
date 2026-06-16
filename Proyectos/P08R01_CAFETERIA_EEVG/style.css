@@ -1,0 +1,122 @@
+/* Forzar dentro de los módulos de Divi (et_pb) */
+.et_pb_button {
+    font-family: 'Open Sans', sans-serif !important;
+}
+
+/* 1. Fondo llamativo con degradado */
+body {
+    background: linear-gradient(135deg, #341c0c 0%, #ebedee 100%) !important;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Open Sans', sans-serif !important;
+}
+
+/* 2. Animación de entrada suave para el contenido principal */
+.et_builder_inner_content {
+    animation: fadeIn 1.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 3. Efecto hover sutil para resaltar elementos interactivos */
+.et_pb_module:hover {
+    transform: translateY(-5px);
+    transition: transform 0.3s ease;
+}
+
+/* Diseño del menú sin scroll */
+#menuFijo:not(.menu-color-fijo-scroll) .et_pb_fullwidth_menu--with-logo {
+    background-color: transparent !important;
+}
+
+#menuFijo:not(.menu-color-fijo-scroll) .et_pb_fullwidth_menu--with-logo * {
+    color: white !important;
+}
+
+#menuFijo:not(.menu-color-fijo-scroll) .et_pb_fullwidth_menu--with-logo img[src="images/logo_brown.png"] {
+    display: none;
+}
+
+
+
+/* Diseño del menú después de scroll */
+#menuFijo.menu-color-fijo-scroll .et_pb_fullwidth_menu--with-logo {
+    background-color: #fae9de !important;
+}
+
+#menuFijo.menu-color-fijo-scroll .et_pb_fullwidth_menu--with-logo * {
+    color: black !important;
+}
+
+#menuFijo.menu-color-fijo-scroll .et_pb_fullwidth_menu--with-logo img[src="images/logo_white.png"] {
+    display: none;
+}
+
+
+/* ==========================================================================
+   Animaciones y Estilos para Imágenes (Entrada Izquierda / Derecha con Sombra)
+   ========================================================================== */
+
+/* ==========================================================================
+   Animaciones por Scroll Manuales con Sombra
+   ========================================================================== */
+
+/* Clase base obligatoria para preparar la imagen y aplicar la sombra */
+.img-scroll-animada {
+    opacity: 0;
+    will-change: transform, opacity;
+    /* Efecto de sombra profesional base */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12), 0 5px 15px rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    /* Opcional: suaviza las esquinas */
+
+    /* Configuración de la animación */
+    animation-duration: 1.2s;
+    animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
+    animation-fill-mode: forwards;
+    /* Mantiene la imagen visible al terminar */
+}
+
+/* Clases de dirección (Estado de preparación antes de ser visible) */
+.desde-izquierda {
+    transform: translateX(-100px) scale(0.95);
+}
+
+.desde-derecha {
+    transform: translateX(100px) scale(0.95);
+}
+
+/* Clases que activa el JavaScript al hacer Scroll */
+.img-scroll-animada.scroll-visible {
+    animation-name: simularEntrada;
+}
+
+/* Keyframe único que devuelve la imagen a su estado original */
+@keyframes simularEntrada {
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+
+div.et_pb_section.et_pb_section_1 {
+    background-image: url(https://upload.wikimedia.org/wikipedia/commons/1/17/El_Autentico_Gran_Cafe_de_la_Parroquia_desde_1808.jpg) !important;
+    background-color: black !important;
+}
+
+
+div.et_pb_text_inner h5,
+div.et_pb_button_module_wrapper .et_pb_button {
+    font-family: 'Open Sans', sans-serif !important;
+}

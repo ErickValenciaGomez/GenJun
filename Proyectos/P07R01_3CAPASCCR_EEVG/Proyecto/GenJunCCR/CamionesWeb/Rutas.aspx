@@ -7,11 +7,49 @@
         .row-card-image {
             object-fit: contain;
         }
+
+        /* Asegura que el componente de Google flote sobre el resto */
+    #autocomplete-container {
+        position: relative;
+        z-index: 1050;
+    }
+    
+    /* Ajusta el diseño del componente */
+    gmp-place-autocomplete {
+        width: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
     </style>
 </asp:Content>
 
 <asp:Content ID="ContentScripts" ContentPlaceHolderID="PageScripts" runat="server">
-    <script></script>
+<%--    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBvI6iLQmKXOSl9TH5jzrVwZ8T0VTOzL-Y&libraries=places&callback=init" async defer></script>
+    <script>
+        function init() {
+            // Obtenemos el ID generado por ASP.NET para el control
+            var input = document.getElementById('<%= txtDireccion.ClientID %>');
+
+            // Configuramos el autocompletado
+            var autocomplete = new google.maps.places.Autocomplete(input, {
+                types: ['geocode'] // Filtra para obtener direcciones geográficas
+            });
+
+            // Evento que se dispara al seleccionar una dirección
+            autocomplete.addListener('place_changed', function () {
+                var place = autocomplete.getPlace();
+                if (!place.geometry) {
+                    console.log("No se encontraron detalles para la entrada: " + place.name);
+                    return;
+                }
+                // Aquí puedes acceder a la dirección formateada, latitud, longitud, etc.
+                console.log("Dirección seleccionada: " + place.formatted_address);
+                console.log("Latitud: " + place.geometry.location.lat());
+                console.log("Longitud: " + place.geometry.location.lng());
+            });
+        }
+    </script>--%>
 </asp:Content>
 
 <asp:Content ID="ContentCamiones" ContentPlaceHolderID="MainContent" runat="server">
@@ -21,10 +59,12 @@
         <ContentTemplate>
             <div class="menu-page-container">
                 <div class="container">
-                    <div class="menu-title-area">
-                        <span class="menu-subtitle">Rutas</span>
+                    <div id="view-title" class="sticky-top d-flex align-items-center border-bottom border-danger border-3 pb-3 mb-4">
+                        <div class="bg-danger text-white rounded-3 d-flex align-items-center justify-content-center shadow-sm" style="width: 50px; height: 50px;">
+                            <i class="bi bi-signpost-2 fs-3"></i>
+                        </div>
+                        <h2 class="display-6 fw-bold text-dark ms-3 mb-0">Rutas</h2>
                     </div>
-
                     <div class="modal fade" id="modalFormulario" tabindex="-1" aria-labelledby="modalFormularioLabel" aria-hidden="true">
                         <div class="modal-dialog modal-dialog-centered">
                             <div class="modal-content border-0 shadow">
@@ -36,11 +76,11 @@
 
                                 <div class="modal-body px-4 pb-4">
                                     <p class="text-muted small mb-4">Complete los campos obligatorios para dar de alta al chofer en el sistema.</p>
-                                    
+
                                     <div>
                                         <asp:HiddenField ID="hfIdRuta" runat="server" Value='<%# Eval("IdChofer") %>' />
                                     </div>
-<%--                                    
+                                    <%--                                    
                                     <div class="mb-3">
                                         <label for="<%=txtApMaterno.ClientID%>" class="form-label small fw-bold text-secondary">Apellido Materno</label>
                                         <asp:TextBox ID="txtApMaterno" runat="server" CssClass="form-control rounded-3 w-100 mw-100" placeholder="Ej. Pérez"></asp:TextBox>
@@ -66,7 +106,7 @@
                                             <asp:TextBox ID="txtFechaLlegada" runat="server" CssClass="form-control rounded-3" placeholder="Ej. 03/06/2026" TextMode="Date"></asp:TextBox>
                                         </div>
                                     </div>
-                                    
+
                                     <div class="mb-3">
                                         <label for="<%=txtDistancia.ClientID%>" class="form-label small fw-bold text-secondary">Licencia</label>
                                         <asp:TextBox ID="txtDistancia" runat="server" CssClass="form-control rounded-3 w-100 mw-100" placeholder="Ej. 280"></asp:TextBox>
@@ -105,7 +145,7 @@
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="filtros">
                         <label>Filtrar por:</label>
                         <asp:DropDownList ID="ddlFiltro" runat="server" AutoPostBack="false">
@@ -146,7 +186,7 @@
                                         <div class="row-card">
 
                                             <div class="row-card-image-wrapper">
-                                               <%-- <img
+                                                <%-- <img
                                                     src="<%# Eval("UrlFoto") %>" 
                                                     onerror="this.onerror=null; this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png';"
                                                     class="row-card-image"
@@ -186,10 +226,10 @@
                                                         <i class="bi bi-trash"></i>
                                                         </asp:LinkButton>
                                                         <div class="button-group">
-                                                </div>
-                                            </div>
+                                                        </div>
+                                                    </div>
 
-                                        </div>
+                                                </div>
                                     </ItemTemplate>
                                 </asp:TemplateField>
                             </Columns>

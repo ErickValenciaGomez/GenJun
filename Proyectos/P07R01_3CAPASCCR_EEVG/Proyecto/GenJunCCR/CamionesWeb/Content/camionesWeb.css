@@ -1,10 +1,14 @@
 ﻿body {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    background-color: #fcf9f6; /* Fondo crema suave de tu imagen */
+    background-color: #fcf9f6;
     color: #1e2229;
     margin: 0;
     padding: 0;
     min-height: 100vh;
+}
+
+#view-title {
+    background-color: #fcf9f6;
 }
 
 form {

@@ -17,10 +17,12 @@
         <ContentTemplate>
             <div class="menu-page-container">
                 <div class="container">
-                    <div class="menu-title-area">
-                        <span class="menu-subtitle">Camiones</span>
+                    <div id="view-title" class="sticky-top d-flex align-items-center border-bottom border-danger border-3 pb-3 mb-4">
+                        <div class="bg-danger text-white rounded-3 d-flex align-items-center justify-content-center shadow-sm" style="width: 50px; height: 50px;">
+                            <i class="bi bi-truck fs-3"></i>
+                        </div>
+                        <h2 class="display-6 fw-bold text-dark ms-3 mb-0">Camiones</h2>
                     </div>
-
                     <div class="modal fade" id="modalFormulario" tabindex="-1" aria-labelledby="modalFormularioLabel" aria-hidden="true">
                         <div class="modal-dialog modal-dialog-centered">
                             <div class="modal-content border-0 shadow">
@@ -32,7 +34,7 @@
 
                                 <div class="modal-body px-4 pb-4">
                                     <p class="text-muted small mb-4">Complete los campos obligatorios para dar de alta el vehículo en el sistema.</p>
-                                    
+
                                     <div>
                                         <asp:HiddenField ID="hfIdCamion" runat="server" Value='<%# Eval("IdCamion") %>' />
                                     </div>
@@ -113,7 +115,7 @@
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="filtros">
                         <label>Filtrar por:</label>
                         <asp:DropDownList ID="ddlFiltro" runat="server" AutoPostBack="false">
@@ -155,7 +157,7 @@
 
                                             <div class="row-card-image-wrapper">
                                                 <img
-                                                    src="<%# Eval("UrlFoto") %>" 
+                                                    src="<%# Eval("UrlFoto") %>"
                                                     onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?q=80&w=600&auto=format&fit=crop';"
                                                     class="row-card-image"
                                                     alt="Camión" />
@@ -197,10 +199,10 @@
                                                         <i class="bi bi-trash"></i>
                                                         </asp:LinkButton>
                                                         <div class="button-group">
-                                                </div>
-                                            </div>
+                                                        </div>
+                                                    </div>
 
-                                        </div>
+                                                </div>
                                     </ItemTemplate>
                                 </asp:TemplateField>
                             </Columns>
