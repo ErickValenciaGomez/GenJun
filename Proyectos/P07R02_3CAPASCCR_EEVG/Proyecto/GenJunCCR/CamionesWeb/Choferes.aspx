@@ -1,6 +1,6 @@
 ﻿<%--<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Camiones.aspx.cs" Inherits="CamionesWeb.Camiones" %>--%>
 
-<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Choferes.aspx.cs" Inherits="CamionesWeb.Choferes" %>
+<%@ Page Title="Choferes" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Choferes.aspx.cs" Inherits="CamionesWeb.Choferes" %>
 
 <asp:Content ID="ContentStyles" ContentPlaceHolderID="PageStyles" runat="server">
     <style>

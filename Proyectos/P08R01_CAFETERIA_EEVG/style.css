@@ -1,8 +1,3 @@
-/* Forzar dentro de los módulos de Divi (et_pb) */
-.et_pb_button {
-    font-family: 'Open Sans', sans-serif !important;
-}
-
 /* 1. Fondo llamativo con degradado */
 body {
     background: linear-gradient(135deg, #341c0c 0%, #ebedee 100%) !important;
@@ -111,12 +106,16 @@ body {
 
 
 div.et_pb_section.et_pb_section_1 {
-    background-image: url(https://upload.wikimedia.org/wikipedia/commons/1/17/El_Autentico_Gran_Cafe_de_la_Parroquia_desde_1808.jpg) !important;
-    background-color: black !important;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)), url('https://upload.wikimedia.org/wikipedia/commons/1/17/El_Autentico_Gran_Cafe_de_la_Parroquia_desde_1808.jpg');
 }
 
 
-div.et_pb_text_inner h5,
+div.et_pb_text_inner h5, div.et_pb_text_inner h2,
 div.et_pb_button_module_wrapper .et_pb_button {
     font-family: 'Open Sans', sans-serif !important;
+}
+
+.menu-item a {
+    font-family: 'Open Sans', sans-serif !important;
+    font-size: 120% !important;
 }
