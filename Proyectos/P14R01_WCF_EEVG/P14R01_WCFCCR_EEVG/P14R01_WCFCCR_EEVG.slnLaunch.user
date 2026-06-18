@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Nuevo perfil",
+    "Projects": [
+      {
+        "Path": "ClienteWCFCCR\\ClienteWCFCCR.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": ".",
+        "Action": "Start"
+      }
+    ]
+  }
+]

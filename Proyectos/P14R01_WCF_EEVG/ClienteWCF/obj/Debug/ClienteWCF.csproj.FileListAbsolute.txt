@@ -1,0 +1,7 @@
+C:\TRNetwork\GenJun\Proyectos\P14R01_WCF_EEVG\ClienteWCF\bin\Debug\ClienteWCF.exe.config
+C:\TRNetwork\GenJun\Proyectos\P14R01_WCF_EEVG\ClienteWCF\bin\Debug\ClienteWCF.exe
+C:\TRNetwork\GenJun\Proyectos\P14R01_WCF_EEVG\ClienteWCF\bin\Debug\ClienteWCF.pdb
+C:\TRNetwork\GenJun\Proyectos\P14R01_WCF_EEVG\ClienteWCF\obj\Debug\ClienteWCF.csproj.AssemblyReference.cache
+C:\TRNetwork\GenJun\Proyectos\P14R01_WCF_EEVG\ClienteWCF\obj\Debug\ClienteWCF.csproj.CoreCompileInputs.cache
+C:\TRNetwork\GenJun\Proyectos\P14R01_WCF_EEVG\ClienteWCF\obj\Debug\ClienteWCF.exe
+C:\TRNetwork\GenJun\Proyectos\P14R01_WCF_EEVG\ClienteWCF\obj\Debug\ClienteWCF.pdb
