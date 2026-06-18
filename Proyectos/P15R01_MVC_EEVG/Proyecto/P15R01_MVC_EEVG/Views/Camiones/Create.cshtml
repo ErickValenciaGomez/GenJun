@@ -1,0 +1,143 @@
+﻿@model P15R01_MVC_EEVG.DTOS.CamionDTO
+
+@{
+    ViewBag.Title = "Registrar Camión";
+}
+
+<div class="container-fluid py-3 text-light">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-white mb-0">
+                <i class="bi bi-plus-square me-2 text-warning"></i>Registrar Unidad
+            </h2>
+            <p class="text-light mb-0">Dé de alta una nueva unidad con sus especificaciones técnicas para la flota</p>
+        </div>
+        <a href="@Url.Action("Index")" class="btn btn-primary d-flex align-items-center">
+            <i class="bi bi-arrow-left me-2"></i> Volver al Catálogo
+        </a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-12 col-xl-10">
+            <div class="card text-bg-dark border border-light border-opacity-50 p-4 rounded-3 shadow-sm">
+
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+
+                    <h5 class="text-white mb-3 fw-bold border-bottom border-light border-opacity-50 pb-2">
+                        <i class="bi bi-file-earmark-medical me-2 text-light"></i>Datos del Vehículo
+                    </h5>
+
+                    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger py-2 small" })
+
+                    <div class="row g-3">
+
+                        <div class="col-12 col-md-6">
+                            @Html.LabelFor(model => model.Matricula, htmlAttributes: new { @class = "form-label small text-light fw-semibold" })
+                            <div class="input-group">
+                                <span class="input-group-text bg-dark border-light border-opacity-50 text-warning">
+                                    <i class="bi bi-vignette"></i>
+                                </span>
+                                @Html.EditorFor(model => model.Matricula, new { htmlAttributes = new { @class = "form-control bg-dark text-white border-light border-opacity-50" } })
+                            </div>
+                            @Html.ValidationMessageFor(model => model.Matricula, "", new { @class = "invalid-feedback d-block" })
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            @Html.LabelFor(model => model.TipoCamion, htmlAttributes: new { @class = "form-label small text-light fw-semibold" })
+                            <div class="input-group">
+                                <span class="input-group-text bg-dark border-light border-opacity-50 text-warning">
+                                    <i class="bi bi-tags"></i>
+                                </span>
+                                @Html.EditorFor(model => model.TipoCamion, new { htmlAttributes = new { @class = "form-control bg-dark text-white border-light border-opacity-50" } })
+                            </div>
+                            @Html.ValidationMessageFor(model => model.TipoCamion, "", new { @class = "invalid-feedback d-block" })
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            @Html.LabelFor(model => model.Marca, htmlAttributes: new { @class = "form-label small text-light fw-semibold" })
+                            <div class="input-group">
+                                <span class="input-group-text bg-dark border-light border-opacity-50 text-warning">
+                                    <i class="bi bi-building"></i>
+                                </span>
+                                @Html.EditorFor(model => model.Marca, new { htmlAttributes = new { @class = "form-control bg-dark text-white border-light border-opacity-50" } })
+                            </div>
+                            @Html.ValidationMessageFor(model => model.Marca, "", new { @class = "invalid-feedback d-block" })
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            @Html.LabelFor(model => model.Modelo, htmlAttributes: new { @class = "form-label small text-light fw-semibold" })
+                            <div class="input-group">
+                                <span class="input-group-text bg-dark border-light border-opacity-50 text-warning">
+                                    <i class="bi bi-calendar3"></i>
+                                </span>
+                                @Html.EditorFor(model => model.Modelo, new { htmlAttributes = new { @class = "form-control bg-dark text-white border-light border-opacity-50" } })
+                            </div>
+                            @Html.ValidationMessageFor(model => model.Modelo, "", new { @class = "invalid-feedback d-block" })
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            @Html.LabelFor(model => model.Capacidad, htmlAttributes: new { @class = "form-label small text-light fw-semibold" })
+                            <div class="input-group">
+                                <span class="input-group-text bg-dark border-light border-opacity-50 text-warning">
+                                    <i class="bi bi-boxes"></i>
+                                </span>
+                                @Html.EditorFor(model => model.Capacidad, new { htmlAttributes = new { @class = "form-control bg-dark text-white border-light border-opacity-50" } })
+                            </div>
+                            @Html.ValidationMessageFor(model => model.Capacidad, "", new { @class = "invalid-feedback d-block" })
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            @Html.LabelFor(model => model.Kilometraje, htmlAttributes: new { @class = "form-label small text-light fw-semibold" })
+                            <div class="input-group">
+                                <span class="input-group-text bg-dark border-light border-opacity-50 text-warning">
+                                    <i class="bi bi-speedometer2"></i>
+                                </span>
+                                @Html.EditorFor(model => model.Kilometraje, new { htmlAttributes = new { @class = "form-control bg-dark text-white border-light border-opacity-50" } })
+                            </div>
+                            @Html.ValidationMessageFor(model => model.Kilometraje, "", new { @class = "invalid-feedback d-block" })
+                        </div>
+
+                        <div class="col-12">
+                            @Html.LabelFor(model => model.UrlFoto, htmlAttributes: new { @class = "form-label small text-light fw-semibold" })
+                            <div class="input-group">
+                                <span class="input-group-text bg-dark border-light border-opacity-50 text-warning">
+                                    <i class="bi bi-image"></i>
+                                </span>
+                                @Html.EditorFor(model => model.UrlFoto, new { htmlAttributes = new { @class = "form-control bg-dark text-white border-light border-opacity-50", placeholder = "https://ejemplo.com/imagen.jpg" } })
+                            </div>
+                            @Html.ValidationMessageFor(model => model.UrlFoto, "", new { @class = "invalid-feedback d-block" })
+                        </div>
+
+                        <div class="col-12 mt-4">
+                            <div class="form-check form-switch bg-dark p-3 rounded border border-light border-opacity-50 shadow-sm d-flex align-items-center">
+                                @Html.CheckBoxFor(model => model.Disponibilidad, new { @class = "form-check-input ms-0 me-3" })
+                                <div>
+                                    @Html.LabelFor(model => model.Disponibilidad, htmlAttributes: new { @class = "form-check-label text-white fw-medium" })
+                                </div>
+                                @Html.ValidationMessageFor(model => model.Disponibilidad, "", new { @class = "invalid-feedback d-block" })
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="bg-dark p-3 rounded-3 border border-light border-opacity-50 d-flex justify-content-end gap-2 mt-4">
+                        <a href="@Url.Action("Index")" class="btn btn-light px-4">
+                            Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-warning px-4 d-flex align-items-center shadow-sm">
+                            <i class="bi bi-plus-lg me-2"></i> Crear Unidad
+                        </button>
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

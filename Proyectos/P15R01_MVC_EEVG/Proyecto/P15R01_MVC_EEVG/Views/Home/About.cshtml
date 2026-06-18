@@ -1,0 +1,90 @@
+﻿@{
+    ViewBag.Title = "Acerca de la Aplicación";
+}
+
+<div class="container-fluid py-3 text-light">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-white mb-0">
+                <i class="bi bi-info-circle me-2 text-warning"></i>Acerca de la Aplicación
+            </h2>
+            <p class="text-light mb-0">Ficha de especificaciones, tecnologías y arquitectura utilizadas en la plataforma</p>
+        </div>
+        <a href="@Url.Action("Index")" class="btn btn-primary d-flex align-items-center">
+            <i class="bi bi-arrow-left me-2"></i> Volver al Panel
+        </a>
+    </div>
+
+    <section class="p-5 mb-4 text-bg-dark rounded-3 shadow-sm border border-light border-opacity-10 text-center">
+        <div class="container-fluid py-2">
+            <h1 class="display-6 fw-bold text-white mb-3">Panel de Información del Sistema</h1>
+            <p class="col-md-8 mx-auto fs-5 text-light opacity-75">
+                Sistema integral para la logística de transporte terrestre diseñado bajo estándares de alta disponibilidad, escalabilidad y un entorno de usuario optimizado.
+            </p>
+        </div>
+    </section>
+
+    <div class="row g-4">
+
+        <div class="col-12 col-md-6 col-lg-3">
+            <div class="card text-bg-dark border border-light border-opacity-50 p-4 h-100 justify-content-between rounded-3 shadow-sm transition-hover">
+                <div class="text-center py-2">
+                    <i class="bi bi-diagram-3 display-4 text-warning mb-3 d-block"></i>
+                    <h5 class="fw-bold text-white mb-2">Arquitectura</h5>
+                    <p class="text-light opacity-75 small mb-0">
+                        Desarrollado bajo un patrón estructural FullStack de N-Capas, garantizando desacoplamiento y mantenibilidad limpia del código fuente.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+            <div class="card text-bg-dark border border-light border-opacity-25 p-4 h-100 justify-content-between rounded-3 shadow-sm transition-hover">
+                <div class="text-center py-2">
+                    <i class="bi bi-code-square display-4 text-warning mb-3 d-block"></i>
+                    <h5 class="fw-bold text-white mb-2">Framework</h5>
+                    <p class="text-light opacity-75 small mb-0">
+                        Construido sobre el entorno tecnológico de Microsoft ASP.NET, aprovechando la separación de responsabilidades y un control preciso de marcas.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+            <div class="card text-bg-dark border border-light border-opacity-25 p-4 h-100 justify-content-between rounded-3 shadow-sm transition-hover">
+                <div class="text-center py-2">
+                    <i class="bi bi-database display-4 text-warning mb-3 d-block"></i>
+                    <h5 class="fw-bold text-white mb-2">Base de Datos</h5>
+                    <p class="text-light opacity-75 small mb-0">
+                        Persistencia y almacenamiento relacional administrado a través de Microsoft SQL Server para transacciones seguras y consultas veloces.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+            <div class="card text-bg-dark border border-light border-opacity-25 p-4 h-100 justify-content-between rounded-3 shadow-sm transition-hover">
+                <div class="text-center py-2">
+                    <i class="bi bi-window-stack display-4 text-warning mb-3 d-block"></i>
+                    <h5 class="fw-bold text-white mb-2">FrontEnd</h5>
+                    <p class="text-light opacity-75 small mb-0">
+                        Maquetación adaptativa de última generación utilizando Bootstrap, HTML5, CSS3 semántico y Vanilla JavaScript para una experiencia fluida.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    .transition-hover {
+        transition: transform 0.2s ease-in-out, border-color 0.2s ease-in-out;
+    }
+
+        .transition-hover:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 193, 7, 0.5) !important; /* Brillo color warning al pasar el mouse */
+        }
+</style>
