@@ -1,15 +1,14 @@
 USE Papeleria
 GO
 
--- ===============================================
+-- ==============================================
 -- Autor: Erick Eduardo Valencia Gómez
 -- Creación: 20260616
 -- Descripción: Create Store Procedures
 -- P09R01_BD_EEVG: Scripts #4
 -- ==============================================
 
-
-CREATE OR ALTER PROCEDURE dbo.Obtener_Categoria
+CREATE OR ALTER PROCEDURE dbo.spObtenerCategoria
 	@IdCategoria INT = NULL
 AS
 BEGIN
@@ -20,12 +19,10 @@ BEGIN
 END
 GO
 
-
-CREATE OR ALTER PROCEDURE dbo.Insertar_Categoria
+CREATE OR ALTER PROCEDURE dbo.spInsertarCategoria
 	@Nombre NVARCHAR(30)
 AS
 BEGIN
-		--SET NOCOUNT ON;
 	BEGIN TRY
 		BEGIN TRANSACTION;
 
@@ -46,11 +43,81 @@ BEGIN
 END
 GO
 
-CREATE OR ALTER PROCEDURE dbo.Insertar_VentaEstado
+CREATE OR ALTER PROCEDURE dbo.spActualizarCategoria
+	@IdCategoria INT,
+	@Nombre varchar(30)
+AS
+BEGIN
+	BEGIN TRY
+		BEGIN TRANSACTION;
+		
+		UPDATE dbo.Categoria
+			SET
+				Nombre = @Nombre
+			WHERE IdCategoria = @IdCategoria;
+		
+		IF @@ROWCOUNT = 0
+		BEGIN
+			THROW 5002, 'No se encontró ninguna categoría con ese ID', 1;
+		END
+
+		COMMIT TRANSACTION;
+
+		-- Opcional: mensaje controlado (NO afecta ExecuteNonQuery)
+		SELECT 1 AS Ok;
+	END TRY
+	BEGIN CATCH
+		IF @@TRANCOUNT > 0
+			ROLLBACK TRANSACTION;
+		THROW;
+	END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.spEliminarCategoria
+	@IdCategoria INT
+AS
+BEGIN
+	SET NOCOUNT ON;
+	BEGIN TRY
+		BEGIN TRANSACTION;
+		
+		DELETE
+		FROM dbo.Categoria
+		WHERE IdCategoria = @IdCategoria;
+
+		IF @@ROWCOUNT = 0
+		BEGIN
+			THROW 5001, 'No se encontró ningún camión con ese ID.', 1;
+		END
+
+		COMMIT TRANSACTION;
+	END TRY
+	BEGIN CATCH
+		IF @@TRANCOUNT > 0
+			ROLLBACK TRANSACTION;
+		THROW;
+	END CATCH
+END
+GO
+
+
+CREATE OR ALTER PROCEDURE dbo.spObtenerVentaEstado
+	@IdVentaEstado INT = NULL
+AS
+BEGIN
+	SELECT
+		IdVentaEstado, 
+		Nombre
+	FROM dbo.VentaEstado
+	WHERE (@IdVentaEstado IS NULL OR IdVentaEstado = @IdVentaEstado);
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.spInsertarVentaEstado
 	@Nombre NVARCHAR(30)
 AS
 BEGIN
-		--SET NOCOUNT ON;
 	BEGIN TRY
 		BEGIN TRANSACTION;
 
@@ -71,8 +138,82 @@ BEGIN
 END
 GO
 
+CREATE OR ALTER PROCEDURE dbo.spActualizarVentaEstado
+	@IdVentaEstado INT,
+	@Nombre varchar(30)
+AS
+BEGIN
+	BEGIN TRY
+		BEGIN TRANSACTION;
+		
+		UPDATE dbo.VentaEstado
+			SET
+				Nombre = @Nombre
+			WHERE IdVentaEstado = @IdVentaEstado;
+		
+		IF @@ROWCOUNT = 0
+		BEGIN
+			THROW 5002, 'No se encontró ningun estado de venta con ese ID', 1;
+		END
 
-CREATE OR ALTER PROCEDURE dbo.Insertar_Producto
+		COMMIT TRANSACTION;
+
+		-- Opcional: mensaje controlado (NO afecta ExecuteNonQuery)
+		SELECT 1 AS Ok;
+	END TRY
+	BEGIN CATCH
+		IF @@TRANCOUNT > 0
+			ROLLBACK TRANSACTION;
+		THROW;
+	END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.spEliminarVentaEstado
+	@IdVentaEstado INT
+AS
+BEGIN
+	SET NOCOUNT ON;
+	BEGIN TRY
+		BEGIN TRANSACTION;
+		
+		DELETE
+		FROM dbo.VentaEstado
+		WHERE IdVentaEstado = @IdVentaEstado;
+
+		IF @@ROWCOUNT = 0
+		BEGIN
+			THROW 5001, 'No se encontró ningún estado de venta con ese ID.', 1;
+		END
+
+		COMMIT TRANSACTION;
+	END TRY
+	BEGIN CATCH
+		IF @@TRANCOUNT > 0
+			ROLLBACK TRANSACTION;
+		THROW;
+	END CATCH
+END
+GO
+
+
+CREATE OR ALTER PROCEDURE dbo.spObtenerProducto
+	@IdProducto INT = NULL
+AS
+BEGIN
+	SELECT
+		IdProducto, 
+		Nombre,
+		ImagenURL,
+		Precio,
+		Descripcion,
+		IdCategoria
+	FROM dbo.Producto
+	WHERE (@IdProducto IS NULL OR IdProducto = @IdProducto);
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.spInsertarProducto
 	@Nombre NVARCHAR(50),
 	@ImagenURL NVARCHAR(100),
 	@Precio MONEY,
@@ -101,13 +242,94 @@ BEGIN
 END
 GO
 
-CREATE OR ALTER PROCEDURE dbo.Insertar_Venta
+CREATE OR ALTER PROCEDURE dbo.spActualizarProducto
+	@IdProducto INT,
+	@Nombre NVARCHAR(50),
+	@ImagenURL NVARCHAR(100),
+	@Precio MONEY,
+	@Descripcion NVARCHAR(100),
+	@IdCategoria INT
+AS
+BEGIN
+	BEGIN TRY
+		BEGIN TRANSACTION;
+		
+		UPDATE dbo.Producto
+			SET
+				Nombre = @Nombre,
+				ImagenURL = @ImagenURL,
+				Precio = @Precio,
+				Descripcion = @Descripcion,
+				IdCategoria = @IdCategoria
+			WHERE IdProducto = @IdProducto;
+		
+		IF @@ROWCOUNT = 0
+		BEGIN
+			THROW 5002, 'No se encontró ningun producto con ese ID', 1;
+		END
+
+		COMMIT TRANSACTION;
+
+		-- Opcional: mensaje controlado (NO afecta ExecuteNonQuery)
+		SELECT 1 AS Ok;
+	END TRY
+	BEGIN CATCH
+		IF @@TRANCOUNT > 0
+			ROLLBACK TRANSACTION;
+		THROW;
+	END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.spEliminarProducto
+	@IdProducto INT
+AS
+BEGIN
+	SET NOCOUNT ON;
+	BEGIN TRY
+		BEGIN TRANSACTION;
+		
+		DELETE
+		FROM dbo.Producto
+		WHERE IdProducto = @IdProducto;
+
+		IF @@ROWCOUNT = 0
+		BEGIN
+			THROW 5001, 'No se encontró ningún producto con ese ID.', 1;
+		END
+
+		COMMIT TRANSACTION;
+	END TRY
+	BEGIN CATCH
+		IF @@TRANCOUNT > 0
+			ROLLBACK TRANSACTION;
+		THROW;
+	END CATCH
+END
+GO
+
+
+CREATE OR ALTER PROCEDURE dbo.spObtenerVenta
+	@IdVenta INT = NULL
+AS
+BEGIN
+	SELECT
+		IdVenta, 
+		FechaCreacion,
+		Total,
+		FechaModificacion,
+		IdVentaEstado
+	FROM dbo.Venta
+	WHERE (@IdVenta IS NULL OR IdVenta = @IdVenta);
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.spInsertarVenta
 	@Total MONEY,
 	@FechaModificacion DATETIME,
 	@IdVentaEstado INT
 AS
 BEGIN
-		--SET NOCOUNT ON;
 	BEGIN TRY
 		BEGIN TRANSACTION;
 
@@ -126,9 +348,88 @@ BEGIN
 		THROW;
 	END CATCH
 END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.spActualizarVenta
+	@IdVenta INT,
+	@Total MONEY,
+	@FechaModificacion DATETIME,
+	@IdVentaEstado INT
+AS
+BEGIN
+	BEGIN TRY
+		BEGIN TRANSACTION;
+		
+		UPDATE dbo.Venta
+			SET
+				Total = @Total,
+				FechaModificacion = @FechaModificacion,
+				IdVentaEstado = @IdVentaEstado
+			WHERE IdVenta = @IdVenta;
+		
+		IF @@ROWCOUNT = 0
+		BEGIN
+			THROW 5002, 'No se encontró ninguna venta con ese ID', 1;
+		END
+
+		COMMIT TRANSACTION;
+
+		-- Opcional: mensaje controlado (NO afecta ExecuteNonQuery)
+		SELECT 1 AS Ok;
+	END TRY
+	BEGIN CATCH
+		IF @@TRANCOUNT > 0
+			ROLLBACK TRANSACTION;
+		THROW;
+	END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.spEliminarVenta
+	@IdVenta INT
+AS
+BEGIN
+	SET NOCOUNT ON;
+	BEGIN TRY
+		BEGIN TRANSACTION;
+		
+		DELETE
+		FROM dbo.Venta
+		WHERE IdVenta = @IdVenta;
+
+		IF @@ROWCOUNT = 0
+		BEGIN
+			THROW 5001, 'No se encontró ninguna venta con ese ID.', 1;
+		END
+
+		COMMIT TRANSACTION;
+	END TRY
+	BEGIN CATCH
+		IF @@TRANCOUNT > 0
+			ROLLBACK TRANSACTION;
+		THROW;
+	END CATCH
+END
+GO
 
 
-CREATE OR ALTER PROCEDURE dbo.Insertar_VentaProducto
+CREATE OR ALTER PROCEDURE dbo.spObtenerVentaProducto
+	@IdVentaProducto INT = NULL
+AS
+BEGIN
+	SELECT
+		IdVentaProducto
+		IdVenta,
+		IdProducto,
+		Cantidad,
+		PrecioUnitario,
+		Total
+	FROM dbo.VentaProducto
+	WHERE (@IdVentaProducto IS NULL OR IdVentaProducto = @IdVentaProducto);
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.spInsertarVentaProducto
 	@IdVenta INT,
 	@IdProducto INT,
 	@Cantidad DECIMAL(3,3),
@@ -136,7 +437,6 @@ CREATE OR ALTER PROCEDURE dbo.Insertar_VentaProducto
 	@Total MONEY
 AS
 BEGIN
-		--SET NOCOUNT ON;
 	BEGIN TRY
 		BEGIN TRANSACTION;
 
@@ -155,5 +455,70 @@ BEGIN
 		THROW;
 	END CATCH
 END
+GO
 
+CREATE OR ALTER PROCEDURE dbo.spActualizarVentaProducto
+	@IdVentaProducto INT,
+	@IdVenta INT,
+	@IdProducto INT,
+	@Cantidad DECIMAL(3,3),
+	@PrecioUnitario MONEY,
+	@Total MONEY
+AS
+BEGIN
+	BEGIN TRY
+		BEGIN TRANSACTION;
+		
+		UPDATE dbo.VentaProducto
+			SET
+				IdVenta = @IdVenta,
+				IdProducto = @IdProducto,
+				Cantidad = @Cantidad,
+				PrecioUnitario = @PrecioUnitario,
+				Total = @Total
+			WHERE IdVentaProducto = @IdVentaProducto;
+		
+		IF @@ROWCOUNT = 0
+		BEGIN
+			THROW 5002, 'No se encontró ninguna venta de producto con ese ID', 1;
+		END
 
+		COMMIT TRANSACTION;
+
+		-- Opcional: mensaje controlado (NO afecta ExecuteNonQuery)
+		SELECT 1 AS Ok;
+	END TRY
+	BEGIN CATCH
+		IF @@TRANCOUNT > 0
+			ROLLBACK TRANSACTION;
+		THROW;
+	END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.spEliminarVentaProducto
+	@IdVentaProducto INT
+AS
+BEGIN
+	SET NOCOUNT ON;
+	BEGIN TRY
+		BEGIN TRANSACTION;
+		
+		DELETE
+		FROM dbo.VentaProducto
+		WHERE IdVentaProducto = @IdVentaProducto;
+
+		IF @@ROWCOUNT = 0
+		BEGIN
+			THROW 5001, 'No se encontró ninguna venta con ese ID.', 1;
+		END
+
+		COMMIT TRANSACTION;
+	END TRY
+	BEGIN CATCH
+		IF @@TRANCOUNT > 0
+			ROLLBACK TRANSACTION;
+		THROW;
+	END CATCH
+END
+GO
