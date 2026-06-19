@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("P12R01_Calculadora_MVC_EEVG")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4d0e01c80e3941b2f190cdb16a26d7e616e278f3")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1dc7b2319662532c490b1aa274af6adee247c2c9")]
 [assembly: System.Reflection.AssemblyProductAttribute("P12R01_Calculadora_MVC_EEVG")]
 [assembly: System.Reflection.AssemblyTitleAttribute("P12R01_Calculadora_MVC_EEVG")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

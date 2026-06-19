@@ -3,8 +3,8 @@
   "WorkspaceRootPath": "C:\\TRNetwork\\GenJun\\Proyectos\\P15R01_MVC_EEVG\\Proyecto\\P15R01_MVC_EEVG\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{6B5CB13A-D584-411E-B082-572B7A75538C}|P15R01_MVC_EEVG.csproj|c:\\trnetwork\\genjun\\proyectos\\p15r01_mvc_eevg\\proyecto\\p15r01_mvc_eevg\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{6B5CB13A-D584-411E-B082-572B7A75538C}|P15R01_MVC_EEVG.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{6B5CB13A-D584-411E-B082-572B7A75538C}|P15R01_MVC_EEVG.csproj|c:\\trnetwork\\genjun\\proyectos\\p15r01_mvc_eevg\\proyecto\\p15r01_mvc_eevg\\views\\camiones\\view.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6B5CB13A-D584-411E-B082-572B7A75538C}|P15R01_MVC_EEVG.csproj|solutionrelative:views\\camiones\\view.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     }
   ],
   "DocumentGroupContainers": [
@@ -19,14 +19,14 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "_Layout.cshtml",
-              "DocumentMoniker": "C:\\TRNetwork\\GenJun\\Proyectos\\P15R01_MVC_EEVG\\Proyecto\\P15R01_MVC_EEVG\\Views\\Shared\\_Layout.cshtml",
-              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
-              "ToolTip": "C:\\TRNetwork\\GenJun\\Proyectos\\P15R01_MVC_EEVG\\Proyecto\\P15R01_MVC_EEVG\\Views\\Shared\\_Layout.cshtml",
-              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAABjAAAAAAAAAA==",
+              "Title": "View.cshtml",
+              "DocumentMoniker": "C:\\TRNetwork\\GenJun\\Proyectos\\P15R01_MVC_EEVG\\Proyecto\\P15R01_MVC_EEVG\\Views\\Camiones\\View.cshtml",
+              "RelativeDocumentMoniker": "Views\\Camiones\\View.cshtml",
+              "ToolTip": "C:\\TRNetwork\\GenJun\\Proyectos\\P15R01_MVC_EEVG\\Proyecto\\P15R01_MVC_EEVG\\Views\\Camiones\\View.cshtml",
+              "RelativeToolTip": "Views\\Camiones\\View.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-06-16T20:41:28.139Z",
+              "WhenOpened": "2026-06-19T15:54:09.815Z",
               "EditorCaption": ""
             }
           ]

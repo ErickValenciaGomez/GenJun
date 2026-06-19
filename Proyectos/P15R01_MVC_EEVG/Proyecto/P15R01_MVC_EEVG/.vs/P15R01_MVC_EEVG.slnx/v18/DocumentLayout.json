@@ -1,12 +1,71 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\TRNetwork\\GenJun\\Proyectos\\P15R01_MVC_EEVG\\Proyecto\\P15R01_MVC_EEVG\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{6B5CB13A-D584-411E-B082-572B7A75538C}|P15R01_MVC_EEVG.csproj|c:\\trnetwork\\genjun\\proyectos\\p15r01_mvc_eevg\\proyecto\\p15r01_mvc_eevg\\views\\camiones\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6B5CB13A-D584-411E-B082-572B7A75538C}|P15R01_MVC_EEVG.csproj|solutionrelative:views\\camiones\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6B5CB13A-D584-411E-B082-572B7A75538C}|P15R01_MVC_EEVG.csproj|c:\\trnetwork\\genjun\\proyectos\\p15r01_mvc_eevg\\proyecto\\p15r01_mvc_eevg\\controllers\\camionescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6B5CB13A-D584-411E-B082-572B7A75538C}|P15R01_MVC_EEVG.csproj|solutionrelative:controllers\\camionescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6B5CB13A-D584-411E-B082-572B7A75538C}|P15R01_MVC_EEVG.csproj|c:\\trnetwork\\genjun\\proyectos\\p15r01_mvc_eevg\\proyecto\\p15r01_mvc_eevg\\models\\model.context.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6B5CB13A-D584-411E-B082-572B7A75538C}|P15R01_MVC_EEVG.csproj|solutionrelative:models\\model.context.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": []
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\TRNetwork\\GenJun\\Proyectos\\P15R01_MVC_EEVG\\Proyecto\\P15R01_MVC_EEVG\\Views\\Camiones\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Camiones\\Index.cshtml",
+              "ToolTip": "C:\\TRNetwork\\GenJun\\Proyectos\\P15R01_MVC_EEVG\\Proyecto\\P15R01_MVC_EEVG\\Views\\Camiones\\Index.cshtml",
+              "RelativeToolTip": "Views\\Camiones\\Index.cshtml",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-19T15:48:29.713Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CamionesController.cs",
+              "DocumentMoniker": "C:\\TRNetwork\\GenJun\\Proyectos\\P15R01_MVC_EEVG\\Proyecto\\P15R01_MVC_EEVG\\Controllers\\CamionesController.cs",
+              "RelativeDocumentMoniker": "Controllers\\CamionesController.cs",
+              "ToolTip": "C:\\TRNetwork\\GenJun\\Proyectos\\P15R01_MVC_EEVG\\Proyecto\\P15R01_MVC_EEVG\\Controllers\\CamionesController.cs",
+              "RelativeToolTip": "Controllers\\CamionesController.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAIwBIAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-19T15:44:03.995Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Model.Context.cs",
+              "DocumentMoniker": "C:\\TRNetwork\\GenJun\\Proyectos\\P15R01_MVC_EEVG\\Proyecto\\P15R01_MVC_EEVG\\Models\\Model.Context.cs",
+              "RelativeDocumentMoniker": "Models\\Model.Context.cs",
+              "ToolTip": "C:\\TRNetwork\\GenJun\\Proyectos\\P15R01_MVC_EEVG\\Proyecto\\P15R01_MVC_EEVG\\Models\\Model.Context.cs",
+              "RelativeToolTip": "Models\\Model.Context.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAiwBMAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-19T15:33:14.52Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
     }
   ]
 }
