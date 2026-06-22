@@ -7,11 +7,11 @@
       "RelativeMoniker": "D:0:0:{6B5CB13A-D584-411E-B082-572B7A75538C}|P15R01_MVC_EEVG.csproj|solutionrelative:views\\camiones\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{6B5CB13A-D584-411E-B082-572B7A75538C}|P15R01_MVC_EEVG.csproj|c:\\trnetwork\\genjun\\proyectos\\p15r01_mvc_eevg\\proyecto\\p15r01_mvc_eevg\\controllers\\camionescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{6B5CB13A-D584-411E-B082-572B7A75538C}|P15R01_MVC_EEVG.csproj|C:\\TRNetwork\\GenJun\\Proyectos\\P15R01_MVC_EEVG\\Proyecto\\P15R01_MVC_EEVG\\controllers\\camionescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{6B5CB13A-D584-411E-B082-572B7A75538C}|P15R01_MVC_EEVG.csproj|solutionrelative:controllers\\camionescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{6B5CB13A-D584-411E-B082-572B7A75538C}|P15R01_MVC_EEVG.csproj|c:\\trnetwork\\genjun\\proyectos\\p15r01_mvc_eevg\\proyecto\\p15r01_mvc_eevg\\models\\model.context.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{6B5CB13A-D584-411E-B082-572B7A75538C}|P15R01_MVC_EEVG.csproj|C:\\TRNetwork\\GenJun\\Proyectos\\P15R01_MVC_EEVG\\Proyecto\\P15R01_MVC_EEVG\\models\\model.context.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{6B5CB13A-D584-411E-B082-572B7A75538C}|P15R01_MVC_EEVG.csproj|solutionrelative:models\\model.context.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -47,8 +47,7 @@
               "RelativeToolTip": "Controllers\\CamionesController.cs",
               "ViewState": "AgIAAAQAAAAAAAAAAAAIwBIAAAA8AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-19T15:44:03.995Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-06-19T15:44:03.995Z"
             },
             {
               "$type": "Document",
@@ -60,8 +59,7 @@
               "RelativeToolTip": "Models\\Model.Context.cs",
               "ViewState": "AgIAAAUAAAAAAAAAAAAiwBMAAAAPAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-19T15:33:14.52Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-06-19T15:33:14.52Z"
             }
           ]
         }

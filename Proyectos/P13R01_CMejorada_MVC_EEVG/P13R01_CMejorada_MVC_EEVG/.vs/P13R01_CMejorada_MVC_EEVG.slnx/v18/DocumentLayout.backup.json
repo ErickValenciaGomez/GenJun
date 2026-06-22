@@ -1,54 +1,12 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\TRNetwork\\GenJun\\Proyectos\\P13R01_CMejorada_MVC_EEVG\\P13R01_CMejorada_MVC_EEVG\\",
-  "Documents": [
-    {
-      "AbsoluteMoniker": "D:0:0:{F1847AC3-9D8D-D8E9-05CE-41EACD79C22F}|P13R01_CMejorada_MVC_EEVG.csproj|c:\\trnetwork\\genjun\\proyectos\\p13r01_cmejorada_mvc_eevg\\p13r01_cmejorada_mvc_eevg\\views\\calculadora\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{F1847AC3-9D8D-D8E9-05CE-41EACD79C22F}|P13R01_CMejorada_MVC_EEVG.csproj|solutionrelative:views\\calculadora\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F1847AC3-9D8D-D8E9-05CE-41EACD79C22F}|P13R01_CMejorada_MVC_EEVG.csproj|c:\\trnetwork\\genjun\\proyectos\\p13r01_cmejorada_mvc_eevg\\p13r01_cmejorada_mvc_eevg\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{F1847AC3-9D8D-D8E9-05CE-41EACD79C22F}|P13R01_CMejorada_MVC_EEVG.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    }
-  ],
+  "Documents": [],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": [
-        {
-          "DockedWidth": 200,
-          "SelectedChildIndex": 0,
-          "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\TRNetwork\\GenJun\\Proyectos\\P13R01_CMejorada_MVC_EEVG\\P13R01_CMejorada_MVC_EEVG\\Views\\Calculadora\\Index.cshtml",
-              "RelativeDocumentMoniker": "Views\\Calculadora\\Index.cshtml",
-              "ToolTip": "C:\\TRNetwork\\GenJun\\Proyectos\\P13R01_CMejorada_MVC_EEVG\\P13R01_CMejorada_MVC_EEVG\\Views\\Calculadora\\Index.cshtml",
-              "RelativeToolTip": "Views\\Calculadora\\Index.cshtml",
-              "ViewState": "AgIAAAUAAAAAAAAAAAAAAAwAAAAyAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-06-19T07:17:50.097Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "_Layout.cshtml",
-              "DocumentMoniker": "C:\\TRNetwork\\GenJun\\Proyectos\\P13R01_CMejorada_MVC_EEVG\\P13R01_CMejorada_MVC_EEVG\\Views\\Shared\\_Layout.cshtml",
-              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
-              "ToolTip": "C:\\TRNetwork\\GenJun\\Proyectos\\P13R01_CMejorada_MVC_EEVG\\P13R01_CMejorada_MVC_EEVG\\Views\\Shared\\_Layout.cshtml",
-              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-06-19T07:17:44.854Z",
-              "EditorCaption": ""
-            }
-          ]
-        }
-      ]
+      "DocumentGroups": []
     }
   ]
 }

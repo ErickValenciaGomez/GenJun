@@ -3,12 +3,16 @@
   "WorkspaceRootPath": "C:\\TRNetwork\\GenJun\\Proyectos\\P07R02_3CAPASCCR_EEVG\\Proyecto\\GenJunCCR\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{FACA3D9D-356D-4F90-AAD9-99D102B5B8F6}|CamionesWeb\\CamionesWeb.csproj|c:\\trnetwork\\genjun\\proyectos\\p07r02_3capasccr_eevg\\proyecto\\genjunccr\\camionesweb\\rutas.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
-      "RelativeMoniker": "D:0:0:{FACA3D9D-356D-4F90-AAD9-99D102B5B8F6}|CamionesWeb\\CamionesWeb.csproj|solutionrelative:camionesweb\\rutas.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{FACA3D9D-356D-4F90-AAD9-99D102B5B8F6}|CamionesWeb\\CamionesWeb.csproj|c:\\trnetwork\\genjun\\proyectos\\p07r02_3capasccr_eevg\\proyecto\\genjunccr\\camionesweb\\choferes.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
       "RelativeMoniker": "D:0:0:{FACA3D9D-356D-4F90-AAD9-99D102B5B8F6}|CamionesWeb\\CamionesWeb.csproj|solutionrelative:camionesweb\\choferes.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FACA3D9D-356D-4F90-AAD9-99D102B5B8F6}|CamionesWeb\\CamionesWeb.csproj|c:\\trnetwork\\genjun\\proyectos\\p07r02_3capasccr_eevg\\proyecto\\genjunccr\\camionesweb\\camiones.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{FACA3D9D-356D-4F90-AAD9-99D102B5B8F6}|CamionesWeb\\CamionesWeb.csproj|solutionrelative:camionesweb\\camiones.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FACA3D9D-356D-4F90-AAD9-99D102B5B8F6}|CamionesWeb\\CamionesWeb.csproj|c:\\trnetwork\\genjun\\proyectos\\p07r02_3capasccr_eevg\\proyecto\\genjunccr\\camionesweb\\rutas.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{FACA3D9D-356D-4F90-AAD9-99D102B5B8F6}|CamionesWeb\\CamionesWeb.csproj|solutionrelative:camionesweb\\rutas.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{FACA3D9D-356D-4F90-AAD9-99D102B5B8F6}|CamionesWeb\\CamionesWeb.csproj|c:\\trnetwork\\genjun\\proyectos\\p07r02_3capasccr_eevg\\proyecto\\genjunccr\\camionesweb\\choferes.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -30,11 +34,24 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
               "DocumentIndex": 1,
+              "Title": "Camiones.aspx",
+              "DocumentMoniker": "C:\\TRNetwork\\GenJun\\Proyectos\\P07R02_3CAPASCCR_EEVG\\Proyecto\\GenJunCCR\\CamionesWeb\\Camiones.aspx",
+              "RelativeDocumentMoniker": "CamionesWeb\\Camiones.aspx",
+              "ToolTip": "C:\\TRNetwork\\GenJun\\Proyectos\\P07R02_3CAPASCCR_EEVG\\Proyecto\\GenJunCCR\\CamionesWeb\\Camiones.aspx",
+              "RelativeToolTip": "CamionesWeb\\Camiones.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2026-06-16T15:06:19.703Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
               "Title": "Choferes.aspx",
               "DocumentMoniker": "C:\\TRNetwork\\GenJun\\Proyectos\\P07R02_3CAPASCCR_EEVG\\Proyecto\\GenJunCCR\\CamionesWeb\\Choferes.aspx",
               "RelativeDocumentMoniker": "CamionesWeb\\Choferes.aspx",
@@ -47,7 +64,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "Choferes.aspx.cs",
               "DocumentMoniker": "C:\\TRNetwork\\GenJun\\Proyectos\\P07R02_3CAPASCCR_EEVG\\Proyecto\\GenJunCCR\\CamionesWeb\\Choferes.aspx.cs",
               "RelativeDocumentMoniker": "CamionesWeb\\Choferes.aspx.cs",
@@ -60,7 +77,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "Site.Master",
               "DocumentMoniker": "C:\\TRNetwork\\GenJun\\Proyectos\\P07R02_3CAPASCCR_EEVG\\Proyecto\\GenJunCCR\\CamionesWeb\\Site.Master",
               "RelativeDocumentMoniker": "CamionesWeb\\Site.Master",
@@ -73,7 +90,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "Rutas.aspx.cs",
               "DocumentMoniker": "C:\\TRNetwork\\GenJun\\Proyectos\\P07R02_3CAPASCCR_EEVG\\Proyecto\\GenJunCCR\\CamionesWeb\\Rutas.aspx.cs",
               "RelativeDocumentMoniker": "CamionesWeb\\Rutas.aspx.cs",
@@ -86,7 +103,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "Rutas.aspx",
               "DocumentMoniker": "C:\\TRNetwork\\GenJun\\Proyectos\\P07R02_3CAPASCCR_EEVG\\Proyecto\\GenJunCCR\\CamionesWeb\\Rutas.aspx",
               "RelativeDocumentMoniker": "CamionesWeb\\Rutas.aspx",

@@ -1,12 +1,71 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\TRNetwork\\GenJun\\Proyectos\\P09R01_PAPELERIA_EEVG\\Proyecto\\P09R01_PAPELERIA_EEVG\\",
-  "Documents": [],
+  "WorkspaceRootPath": "C:\\TRNetwork\\GenJun\\Proyectos\\P09R01_NCAPAS_EEVG\\Proyecto\\P09R01_PAPELERIA_EEVG\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{022BCA71-4DEC-4284-A7F0-42D9EF8BB96A}|Papeleria.BLL\\Papeleria.BLL.csproj|c:\\trnetwork\\genjun\\proyectos\\p09r01_ncapas_eevg\\proyecto\\p09r01_papeleria_eevg\\papeleria.bll\\services\\persistence\\productoservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{022BCA71-4DEC-4284-A7F0-42D9EF8BB96A}|Papeleria.BLL\\Papeleria.BLL.csproj|solutionrelative:papeleria.bll\\services\\persistence\\productoservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AD0B400C-37D7-4B19-92A3-5A844F958240}|Papeleria.MVC\\Papeleria.MVC.csproj|c:\\trnetwork\\genjun\\proyectos\\p09r01_ncapas_eevg\\proyecto\\p09r01_papeleria_eevg\\papeleria.mvc\\controllers\\productocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AD0B400C-37D7-4B19-92A3-5A844F958240}|Papeleria.MVC\\Papeleria.MVC.csproj|solutionrelative:papeleria.mvc\\controllers\\productocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AD0B400C-37D7-4B19-92A3-5A844F958240}|Papeleria.MVC\\Papeleria.MVC.csproj|c:\\trnetwork\\genjun\\proyectos\\p09r01_ncapas_eevg\\proyecto\\p09r01_papeleria_eevg\\papeleria.mvc\\controllers\\categoriacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AD0B400C-37D7-4B19-92A3-5A844F958240}|Papeleria.MVC\\Papeleria.MVC.csproj|solutionrelative:papeleria.mvc\\controllers\\categoriacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": []
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ProductoService.cs",
+              "DocumentMoniker": "C:\\TRNetwork\\GenJun\\Proyectos\\P09R01_NCAPAS_EEVG\\Proyecto\\P09R01_PAPELERIA_EEVG\\Papeleria.BLL\\Services\\Persistence\\ProductoService.cs",
+              "RelativeDocumentMoniker": "Papeleria.BLL\\Services\\Persistence\\ProductoService.cs",
+              "ToolTip": "C:\\TRNetwork\\GenJun\\Proyectos\\P09R01_NCAPAS_EEVG\\Proyecto\\P09R01_PAPELERIA_EEVG\\Papeleria.BLL\\Services\\Persistence\\ProductoService.cs*",
+              "RelativeToolTip": "Papeleria.BLL\\Services\\Persistence\\ProductoService.cs*",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAqwB8AAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-22T14:53:29.204Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ProductoController.cs",
+              "DocumentMoniker": "C:\\TRNetwork\\GenJun\\Proyectos\\P09R01_NCAPAS_EEVG\\Proyecto\\P09R01_PAPELERIA_EEVG\\Papeleria.MVC\\Controllers\\ProductoController.cs",
+              "RelativeDocumentMoniker": "Papeleria.MVC\\Controllers\\ProductoController.cs",
+              "ToolTip": "C:\\TRNetwork\\GenJun\\Proyectos\\P09R01_NCAPAS_EEVG\\Proyecto\\P09R01_PAPELERIA_EEVG\\Papeleria.MVC\\Controllers\\ProductoController.cs",
+              "RelativeToolTip": "Papeleria.MVC\\Controllers\\ProductoController.cs",
+              "ViewState": "AgIAADAAAAAAAAAAAAAAAEIAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-22T14:29:15.871Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CategoriaController.cs",
+              "DocumentMoniker": "C:\\TRNetwork\\GenJun\\Proyectos\\P09R01_NCAPAS_EEVG\\Proyecto\\P09R01_PAPELERIA_EEVG\\Papeleria.MVC\\Controllers\\CategoriaController.cs",
+              "RelativeDocumentMoniker": "Papeleria.MVC\\Controllers\\CategoriaController.cs",
+              "ToolTip": "C:\\TRNetwork\\GenJun\\Proyectos\\P09R01_NCAPAS_EEVG\\Proyecto\\P09R01_PAPELERIA_EEVG\\Papeleria.MVC\\Controllers\\CategoriaController.cs",
+              "RelativeToolTip": "Papeleria.MVC\\Controllers\\CategoriaController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-22T14:47:08.039Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
     }
   ]
 }

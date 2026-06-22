@@ -42,9 +42,9 @@ BEGIN TRANSACTION
 				CREATE TABLE dbo.Producto(
 					IdProducto INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Producto PRIMARY KEY,
 					Nombre NVARCHAR(50) NOT NULL,
-					ImagenURL NVARCHAR(100) NULL,
+					ImagenURL NVARCHAR(200) NULL,
 					Precio MONEY NOT NULL,
-					Descripcion NVARCHAR(100) NULL,
+					Descripcion NVARCHAR(200) NULL,
 					IdCategoria INT NOT NULL CONSTRAINT FK_Producto_Categoria FOREIGN KEY(IdCategoria) REFERENCES Categoria(IdCategoria)
 				);
 				PRINT 'Tabla dbo.Producto creada correctamente.'
@@ -127,7 +127,7 @@ BEGIN TRANSACTION
 					IdVentaProducto INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_VentaProducto PRIMARY KEY,
 					IdVenta INT NOT NULL CONSTRAINT FK_VentaProducto_Venta FOREIGN KEY REFERENCES Venta(IdVenta),
 					IdProducto INT NOT NULL CONSTRAINT FK_VentaProducto_Producto FOREIGN KEY REFERENCES Producto(IdProducto),
-					Cantidad DECIMAL(3,3) NOT NULL,
+					Cantidad DECIMAL(6,3) NOT NULL,
 					PrecioUnitario MONEY NOT NULL,
 					Total MONEY NOT NULL
 				);

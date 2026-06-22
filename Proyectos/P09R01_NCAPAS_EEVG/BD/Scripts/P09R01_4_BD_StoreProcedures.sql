@@ -326,7 +326,6 @@ GO
 
 CREATE OR ALTER PROCEDURE dbo.spInsertarVenta
 	@Total MONEY,
-	@FechaModificacion DATETIME,
 	@IdVentaEstado INT
 AS
 BEGIN
@@ -337,7 +336,7 @@ BEGIN
 		--	THROW 5001, 'Ya existe una venta asignada a este cliente', 1;
 
 		INSERT INTO dbo.Venta(Total, FechaModificacion, IdVentaEstado)
-		VALUES (@Total, @FechaModificacion, @IdVentaEstado);
+		VALUES (@Total, GETDATE(), @IdVentaEstado);
 		
 		COMMIT TRANSACTION;
 		SELECT 'Venta insertada correctamente' AS Mensaje;
@@ -353,7 +352,6 @@ GO
 CREATE OR ALTER PROCEDURE dbo.spActualizarVenta
 	@IdVenta INT,
 	@Total MONEY,
-	@FechaModificacion DATETIME,
 	@IdVentaEstado INT
 AS
 BEGIN
@@ -363,7 +361,7 @@ BEGIN
 		UPDATE dbo.Venta
 			SET
 				Total = @Total,
-				FechaModificacion = @FechaModificacion,
+				FechaModificacion = GETDATE(),
 				IdVentaEstado = @IdVentaEstado
 			WHERE IdVenta = @IdVenta;
 		
@@ -418,7 +416,7 @@ CREATE OR ALTER PROCEDURE dbo.spObtenerVentaProducto
 AS
 BEGIN
 	SELECT
-		IdVentaProducto
+		IdVentaProducto,
 		IdVenta,
 		IdProducto,
 		Cantidad,
@@ -432,7 +430,7 @@ GO
 CREATE OR ALTER PROCEDURE dbo.spInsertarVentaProducto
 	@IdVenta INT,
 	@IdProducto INT,
-	@Cantidad DECIMAL(3,3),
+	@Cantidad DECIMAL(6,3),
 	@PrecioUnitario MONEY,
 	@Total MONEY
 AS
@@ -461,7 +459,7 @@ CREATE OR ALTER PROCEDURE dbo.spActualizarVentaProducto
 	@IdVentaProducto INT,
 	@IdVenta INT,
 	@IdProducto INT,
-	@Cantidad DECIMAL(3,3),
+	@Cantidad DECIMAL(6,3),
 	@PrecioUnitario MONEY,
 	@Total MONEY
 AS

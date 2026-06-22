@@ -5,7 +5,7 @@ GO
 -- Autor: Erick Eduardo Valencia Gómez
 -- Creación: 20260618
 -- Descripción: Insert Into
--- P07R02_BD_EEVG: Scripts #3
+-- P09R01_BD_EEVG: Scripts #3
 -- ===============================================
 
 BEGIN TRANSACTION;

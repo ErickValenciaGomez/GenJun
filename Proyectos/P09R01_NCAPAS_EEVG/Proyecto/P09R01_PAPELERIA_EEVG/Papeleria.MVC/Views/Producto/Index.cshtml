@@ -1,0 +1,89 @@
+@model IEnumerable<Papeleria.MVC.Models.ProductoModel>
+
+@{
+    ViewData["Title"] = "Productos";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="display-5 mb-0 text-dark fw-bold">@ViewData["Title"]</h1>
+            <p class="text-muted mb-0">Listado y gestión de productos disponibles en la papelería</p>
+        </div>
+        <a asp-action="Create" class="btn btn-primary btn-lg shadow-sm">
+            <i class="bi bi-plus-circle me-2"></i>Crear nuevo
+        </a>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        @if (Model != null && Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 border-top border-primary border-4 transition-card">
+                        @if (!string.IsNullOrEmpty(item.ImagenUrl))
+                        {
+                            <img src="@item.ImagenUrl" class="card-img-top img-fluid object-fit-contain" alt="@item.Nombre" style="object-fit:cover;height:160px;">
+                        }
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge bg-light text-dark border">
+                                    ID: @Html.DisplayFor(modelItem => item.IdProducto)
+                                </span>
+                                <span class="text-muted">Categoría: @Html.DisplayFor(modelItem => item.Categoria.Nombre)</span>
+                            </div>
+
+                            <h5 class="card-title text-truncate fw-semibold text-dark mb-2">
+                                @Html.DisplayFor(modelItem => item.Nombre)
+                            </h5>
+
+                            <p class="mb-2 text-primary fw-bold">@String.Format("{0:C}", item.Precio)</p>
+
+                            @if (!string.IsNullOrEmpty(item.Descripcion))
+                            {
+                                <p class="card-text text-truncate">@Html.DisplayFor(modelItem => item.Descripcion)</p>
+                            }
+                        </div>
+
+                        <div class="card-footer bg-white border-0 pt-0 pb-3">
+                            <div class="d-flex gap-2 justify-content-end">
+                                <a asp-action="Details" asp-route-id="@item.IdProducto" class="btn btn-sm btn-outline-info flex-grow-1 flex-md-grow-0">
+                                    <i class="bi bi-eye"></i> Ver
+                                </a>
+                                <a asp-action="Edit" asp-route-id="@item.IdProducto" class="btn btn-sm btn-outline-warning flex-grow-1 flex-md-grow-0">
+                                    <i class="bi bi-pencil"></i> Editar
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.IdProducto" class="btn btn-sm btn-outline-danger flex-grow-1 flex-md-grow-0">
+                                    <i class="bi bi-trash"></i> Eliminar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <div class="alert alert-info text-center shadow-sm" role="alert">
+                    <i class="bi bi-info-circle fs-3 d-block mb-2"></i>
+                    No se encontraron productos registrados actualmente.
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <style>
+        .transition-card {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+
+        .transition-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 .5rem 1rem rgba(0,0,0,.15) !important;
+        }
+    </style>
+}
