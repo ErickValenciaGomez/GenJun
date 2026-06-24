@@ -8,6 +8,10 @@ namespace Papeleria.BLL.Services.Core
 {
     public interface ICategoriaService
     {
-        Task<IEnumerable<CategoriaDomain>> ListarAsync();
+        Task<IEnumerable<CategoriaDomain>> GetAllAsync();
+        Task<CategoriaDomain> GetByIdAsync(int idCategoria);
+        Task<int> AddAsync(CategoriaDomain categoria);
+        Task<int> UpdateAsync(CategoriaDomain categoria);
+        Task<int> RemoveAsync(int idCtegoria);
     }
 }

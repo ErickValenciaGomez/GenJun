@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Papeleria.BLL")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+da0f2352276f86af019299cd3773fa01b4406aeb")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+98a9364e33d8a9865358124b8796cd0ff1b638cc")]
 [assembly: System.Reflection.AssemblyProductAttribute("Papeleria.BLL")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Papeleria.BLL")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

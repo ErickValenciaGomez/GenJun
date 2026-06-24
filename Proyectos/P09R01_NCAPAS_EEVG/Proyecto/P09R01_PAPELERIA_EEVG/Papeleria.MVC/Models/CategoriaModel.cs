@@ -4,10 +4,9 @@ namespace Papeleria.MVC.Models
 {
     public class CategoriaModel
     {
-        [Required]
         public int IdCategoria { get; set; }
-        
-        [Required]
+
+        [Required(ErrorMessage = "Este campo es requerido")]
         public string? Nombre { get; set; }
     }
 }

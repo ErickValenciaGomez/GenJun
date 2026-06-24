@@ -16,25 +16,25 @@ namespace Papeleria.MVC.Controllers
             _categoriaService = categoriaService;
         } 
         // GET: ProductoController
-        public async Task<ActionResult> Index()
+        public async Task<IActionResult> Index()
         {
-            var productos = await _productoService.ListarAsync();
-            var models = productos.Select(producto => producto.ToModel());
+            var productos = await _productoService.GetAllAsync();
+            var models = productos.ToModelList();
             return View(models);
         }
 
         // GET: ProductoController/Details/5
-        public async Task<ActionResult> Details(int id)
+        public async Task<IActionResult> Details(int id)
         {
-            var producto = await _productoService.ObtenerPorIdAsync(id);
+            var producto = await _productoService.GetByIdAsync(id);
             var model = producto.ToModel();
-            return View(producto);
+            return View(model);
         }
 
         // GET: ProductoController/Create
-        public async Task<ActionResult> Create()
+        public async Task<IActionResult> Create()
         {
-            var categorias = await _categoriaService.ListarAsync();
+            var categorias = await _categoriaService.GetAllAsync();
             ViewBag.IdCategoria = new SelectList(categorias, "IdCategoria", "Nombre");
             return View();
         }
@@ -42,40 +42,48 @@ namespace Papeleria.MVC.Controllers
         // POST: ProductoController/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<ActionResult> Create(ProductoModel producto)
+        public async Task<ActionResult> Create(ProductoModel model)
         {
             try
             {
                 if(!ModelState.IsValid)
                 {
-                    return View(producto);
+                    return View(model);
                 }
-                var domain = producto.ToDomain();
-                await _productoService.InsertarAsync(domain);
+                var domain = model.ToDomain();
+                await _productoService.AddAsync(domain);
                 return RedirectToAction(nameof(Index));
             }
             catch (Exception ex)
             {
                 ModelState.AddModelError("", "Ocurrió un error inesperado al intentar guardar los cambios.");
-                return View(producto);
+                return View(model);
             }
         }
 
         // GET: ProductoController/Edit/5
-        public async Task<ActionResult> Edit(int id)
+        public async Task<IActionResult> Edit(int id)
         {
-            var producto = await _productoService.ObtenerPorIdAsync(id);
+            var producto = await _productoService.GetByIdAsync(id);
             var model = producto.ToModel();
+            var categorias = await _categoriaService.GetAllAsync();
+            ViewBag.IdCategoria = new SelectList(categorias, "IdCategoria", "Nombre");
             return View(model);
         }
 
         // POST: ProductoController/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit(int id, IFormCollection collection)
+        public async Task<IActionResult> Edit(ProductoModel model)
         {
             try
             {
+                if (!ModelState.IsValid)
+                {
+                    return View(model);
+                }
+                var domain = model.ToDomain();
+                var resultado = await _productoService.UpdateAsync(domain);
                 return RedirectToAction(nameof(Index));
             }
             catch
@@ -85,23 +93,27 @@ namespace Papeleria.MVC.Controllers
         }
 
         // GET: ProductoController/Delete/5
-        public ActionResult Delete(int id)
+        public async Task<ActionResult> Delete(int id)
         {
-            return View();
+            var producto = await _productoService.GetByIdAsync(id);
+            var model = producto.ToModel();
+            return View(model);
         }
 
         // POST: ProductoController/Delete/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Delete(int id, IFormCollection collection)
+        public async Task<ActionResult> Delete(ProductoModel model)
         {
             try
             {
+                await _productoService.RemoveAsync(model.IdProducto);
                 return RedirectToAction(nameof(Index));
             }
             catch
             {
-                return View();
+                ModelState.AddModelError("", "Ocurrió un error inesperado al intentar eliminar este registro.");
+                return View(model);
             }
         }
     }

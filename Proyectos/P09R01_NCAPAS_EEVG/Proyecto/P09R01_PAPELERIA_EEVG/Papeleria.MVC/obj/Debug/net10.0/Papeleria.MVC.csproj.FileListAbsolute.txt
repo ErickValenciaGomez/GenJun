@@ -68,7 +68,6 @@ C:\TRNetwork\GenJun\Proyectos\P09R01_NCAPAS_EEVG\Proyecto\P09R01_PAPELERIA_EEVG\
 C:\TRNetwork\GenJun\Proyectos\P09R01_NCAPAS_EEVG\Proyecto\P09R01_PAPELERIA_EEVG\Papeleria.MVC\obj\Debug\net10.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
 C:\TRNetwork\GenJun\Proyectos\P09R01_NCAPAS_EEVG\Proyecto\P09R01_PAPELERIA_EEVG\Papeleria.MVC\obj\Debug\net10.0\scopedcss\bundle\Papeleria.MVC.styles.css
 C:\TRNetwork\GenJun\Proyectos\P09R01_NCAPAS_EEVG\Proyecto\P09R01_PAPELERIA_EEVG\Papeleria.MVC\obj\Debug\net10.0\scopedcss\projectbundle\Papeleria.MVC.bundle.scp.css
-C:\TRNetwork\GenJun\Proyectos\P09R01_NCAPAS_EEVG\Proyecto\P09R01_PAPELERIA_EEVG\Papeleria.MVC\obj\Debug\net10.0\compressed\22d1gcrfyp-{0}-b9sayid5wm-b9sayid5wm.gz
 C:\TRNetwork\GenJun\Proyectos\P09R01_NCAPAS_EEVG\Proyecto\P09R01_PAPELERIA_EEVG\Papeleria.MVC\obj\Debug\net10.0\compressed\qz0m97hc9u-{0}-61n19gt1b8-61n19gt1b8.gz
 C:\TRNetwork\GenJun\Proyectos\P09R01_NCAPAS_EEVG\Proyecto\P09R01_PAPELERIA_EEVG\Papeleria.MVC\obj\Debug\net10.0\compressed\artq4yd8vf-{0}-xtxxf3hu2r-xtxxf3hu2r.gz
 C:\TRNetwork\GenJun\Proyectos\P09R01_NCAPAS_EEVG\Proyecto\P09R01_PAPELERIA_EEVG\Papeleria.MVC\obj\Debug\net10.0\compressed\1nivn9449f-{0}-bqjiyaj88i-bqjiyaj88i.gz
@@ -137,10 +136,11 @@ C:\TRNetwork\GenJun\Proyectos\P09R01_NCAPAS_EEVG\Proyecto\P09R01_PAPELERIA_EEVG\
 C:\TRNetwork\GenJun\Proyectos\P09R01_NCAPAS_EEVG\Proyecto\P09R01_PAPELERIA_EEVG\Papeleria.MVC\obj\Debug\net10.0\staticwebassets.development.json
 C:\TRNetwork\GenJun\Proyectos\P09R01_NCAPAS_EEVG\Proyecto\P09R01_PAPELERIA_EEVG\Papeleria.MVC\obj\Debug\net10.0\staticwebassets.build.endpoints.json
 C:\TRNetwork\GenJun\Proyectos\P09R01_NCAPAS_EEVG\Proyecto\P09R01_PAPELERIA_EEVG\Papeleria.MVC\obj\Debug\net10.0\swae.build.ex.cache
-C:\TRNetwork\GenJun\Proyectos\P09R01_NCAPAS_EEVG\Proyecto\P09R01_PAPELERIA_EEVG\Papeleria.MVC\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
 C:\TRNetwork\GenJun\Proyectos\P09R01_NCAPAS_EEVG\Proyecto\P09R01_PAPELERIA_EEVG\Papeleria.MVC\obj\Debug\net10.0\Papeleri.BF572A49.Up2Date
 C:\TRNetwork\GenJun\Proyectos\P09R01_NCAPAS_EEVG\Proyecto\P09R01_PAPELERIA_EEVG\Papeleria.MVC\obj\Debug\net10.0\Papeleria.MVC.dll
 C:\TRNetwork\GenJun\Proyectos\P09R01_NCAPAS_EEVG\Proyecto\P09R01_PAPELERIA_EEVG\Papeleria.MVC\obj\Debug\net10.0\refint\Papeleria.MVC.dll
 C:\TRNetwork\GenJun\Proyectos\P09R01_NCAPAS_EEVG\Proyecto\P09R01_PAPELERIA_EEVG\Papeleria.MVC\obj\Debug\net10.0\Papeleria.MVC.pdb
 C:\TRNetwork\GenJun\Proyectos\P09R01_NCAPAS_EEVG\Proyecto\P09R01_PAPELERIA_EEVG\Papeleria.MVC\obj\Debug\net10.0\Papeleria.MVC.genruntimeconfig.cache
 C:\TRNetwork\GenJun\Proyectos\P09R01_NCAPAS_EEVG\Proyecto\P09R01_PAPELERIA_EEVG\Papeleria.MVC\obj\Debug\net10.0\ref\Papeleria.MVC.dll
+C:\TRNetwork\GenJun\Proyectos\P09R01_NCAPAS_EEVG\Proyecto\P09R01_PAPELERIA_EEVG\Papeleria.MVC\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
+C:\TRNetwork\GenJun\Proyectos\P09R01_NCAPAS_EEVG\Proyecto\P09R01_PAPELERIA_EEVG\Papeleria.MVC\obj\Debug\net10.0\compressed\22d1gcrfyp-{0}-4vcrgmh4k6-4vcrgmh4k6.gz

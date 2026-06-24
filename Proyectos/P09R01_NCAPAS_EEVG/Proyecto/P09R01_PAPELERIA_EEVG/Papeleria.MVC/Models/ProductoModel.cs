@@ -14,6 +14,7 @@ namespace Papeleria.MVC.Models
         public string? ImagenUrl { get; set; }
 
         [Required(ErrorMessage = "Este campo es requerido")]
+        [Range(0, double.MaxValue, ErrorMessage = "El campo debe ser mayor a 0")]
         public decimal Precio { get; set; }
 
         public string? Descripcion { get; set; }
@@ -22,6 +23,6 @@ namespace Papeleria.MVC.Models
         [Display(Name = "Categoría")]
         public int IdCategoria { get; set; }
 
-        public CategoriaModel Categoria { get; set; }
+        public CategoriaModel? Categoria { get; set; }
     }
 }

@@ -4,10 +4,10 @@ namespace Papeleria.DAL.Repositories.Core
 {
     public interface IProductoRepository
     {
-        Task<IEnumerable<Producto>> ObtenerTodoAsync();
-        Task<Producto?> ObtenerPorId(int idProducto);
-        Task<int> InsertarAsync(Producto producto);
-        Task<int> ActualizarAsync(Producto producto);
-        Task<int> EliminarAsync(Producto producto);
+        Task<IEnumerable<Producto>> GetAllAsync();
+        Task<Producto?> GetByIdAsync(int idProducto);
+        Task<int> AddAsync(Producto producto);
+        Task<int> UpdateAsync(Producto producto);
+        Task<int> RemoveAsync(int idProducto);
     }
 }

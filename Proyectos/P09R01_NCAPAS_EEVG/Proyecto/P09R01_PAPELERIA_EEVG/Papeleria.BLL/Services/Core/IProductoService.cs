@@ -4,10 +4,10 @@ namespace Papeleria.BLL.Services.Core
 {
     public interface IProductoService
     {
-        Task<IEnumerable<ProductoDomain>> ListarAsync();
-        Task<ProductoDomain> ObtenerPorIdAsync(int idProducto);
-        Task<int> InsertarAsync(ProductoDomain producto);
-        Task<int> ActualizarAsync(ProductoDomain producto);
-        Task<int> EliminarAsync(ProductoDomain producto);
+        Task<IEnumerable<ProductoDomain>> GetAllAsync();
+        Task<ProductoDomain> GetByIdAsync(int idProducto);
+        Task<int> AddAsync(ProductoDomain producto);
+        Task<int> UpdateAsync(ProductoDomain producto);
+        Task<int> RemoveAsync(int idProducto);
     }
 }

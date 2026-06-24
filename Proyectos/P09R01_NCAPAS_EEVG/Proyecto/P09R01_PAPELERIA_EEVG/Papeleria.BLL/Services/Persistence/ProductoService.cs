@@ -16,15 +16,15 @@ namespace Papeleria.BLL.Services.Persistence
             _productoRepository = productoRepository;
         }
 
-        public async Task<IEnumerable<ProductoDomain>> ListarAsync()
+        public async Task<IEnumerable<ProductoDomain>> GetAllAsync()
         {
-            var productos = await _productoRepository.ObtenerTodoAsync();
+            var productos = await _productoRepository.GetAllAsync();
             return productos.ToDomainList();
         }
 
-        public async Task<ProductoDomain>   ObtenerPorIdAsync(int idProducto)
+        public async Task<ProductoDomain> GetByIdAsync(int idProducto)
         {
-            var producto = await _productoRepository.ObtenerPorId(idProducto);
+            var producto = await _productoRepository.GetByIdAsync(idProducto);
             if (producto is null)
             {
                 throw new KeyNotFoundException("No se encontró un producto con este id");
@@ -32,27 +32,31 @@ namespace Papeleria.BLL.Services.Persistence
             return producto.ToDomain();
         }
 
-        public async Task<int> InsertarAsync(ProductoDomain producto)
+        public async Task<int> AddAsync(ProductoDomain producto)
         {
             var entity = producto.ToEntity();
-            var filasAfectadas = await _productoRepository.InsertarAsync(entity);
+            var filasAfectadas = await _productoRepository.AddAsync(entity);
             if (filasAfectadas == 0)
             {
-                throw new InvalidOperationException("No se pudo actualizar este producto");
+                throw new InvalidOperationException("No se pudo insertar este producto");
             }
             return filasAfectadas;
         }
 
-        public async Task<int> ActualizarAsync (ProductoDomain producto)
+        public async Task<int> UpdateAsync(ProductoDomain producto)
         {
             var entity = producto.ToEntity();
-            return await _productoRepository.ActualizarAsync(entity);
+            return await _productoRepository.UpdateAsync(entity);
         }
 
-        public async Task<int> EliminarAsync(ProductoDomain producto)
+        public async Task<int> RemoveAsync(int idProducto)
         {
-            var entity = producto.ToEntity();
-            return await _productoRepository.EliminarAsync(entity);
+            var filasAfectadas = await _productoRepository.RemoveAsync(idProducto);
+            if (filasAfectadas == 0)
+            {
+                throw new InvalidOperationException("No se pudo eliminar este producto");
+            }
+            return filasAfectadas;
         }
     }
 }

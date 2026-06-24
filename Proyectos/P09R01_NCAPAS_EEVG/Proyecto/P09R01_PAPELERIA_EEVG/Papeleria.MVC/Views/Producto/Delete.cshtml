@@ -1,0 +1,76 @@
+@model Papeleria.MVC.Models.ProductoModel
+
+@{
+    ViewData["Title"] = "Eliminar Producto";
+}
+
+<div class="container mt-4 pb-4">
+    <div class="d-flex justify-content-between align-items-center mb-4 p-4 bg-white rounded-4 shadow-sm border">
+        <div>
+            <h1 class="display-5 mb-0 text-dark fw-bold">@ViewData["Title"]</h1>
+            <p class="text-muted mb-0">Confirme que desea eliminar el producto seleccionado</p>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-primary">
+            <i class="bi bi-arrow-left-circle me-2"></i>Volver
+        </a>
+    </div>
+
+    <div class="card shadow-sm border bg-white text-dark">
+        <div class="card-body p-4">
+            <div class="row g-4">
+
+                <div class="col-md-4 d-flex align-items-center justify-content-center bg-light rounded p-3 border">
+                    @if (!string.IsNullOrEmpty(Model?.ImagenUrl))
+                    {
+                        <img src="@Model.ImagenUrl" alt="@Model.Nombre" class="img-fluid rounded shadow-sm" style="max-height: 350px; object-fit: contain;" />
+                    }
+                    else
+                    {
+                        <div class="text-center text-muted">
+                            <i class="bi bi-image" style="font-size: 4rem;"></i>
+                            <p class="mb-0">Sin imagen disponible</p>
+                        </div>
+                    }
+                </div>
+
+                <div class="col-md-8">
+                    <form asp-action="Delete" method="post" class="row g-3">
+                        @Html.AntiForgeryToken()
+
+                        <input asp-for="IdProducto" type="hidden" />
+
+                        <div class="col-md-6">
+                            <label asp-for="Nombre" class="form-label fw-bold text-dark"></label>
+                            <input asp-for="Nombre" class="form-control-plaintext border-bottom text-dark" readonly />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Precio" class="form-label fw-bold text-dark"></label>
+                            <input asp-for="Precio" class="form-control-plaintext border-bottom text-dark fw-semibold fs-5" step="0.01" readonly />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold text-dark">Categoría</label>
+                            <input class="form-control-plaintext border-bottom text-dark" value="@Model?.Categoria?.Nombre" readonly />
+                        </div>
+
+                        <div class="col-12">
+                            <label asp-for="Descripcion" class="form-label fw-bold text-dark"></label>
+                            <textarea asp-for="Descripcion" class="form-control bg-light text-dark" rows="3" readonly></textarea>
+                        </div>
+
+                        <input asp-for="ImagenUrl" type="hidden" />
+
+                        <div class="col-12 d-flex gap-2 justify-content-end mt-4">
+                            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+                            <button type="submit" class="btn btn-danger px-4">
+                                <i class="bi bi-trash me-2"></i>Eliminar del Sistema
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

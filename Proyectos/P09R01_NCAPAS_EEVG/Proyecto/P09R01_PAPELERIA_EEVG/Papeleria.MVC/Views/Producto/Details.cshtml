@@ -1,0 +1,77 @@
+@model Papeleria.MVC.Models.ProductoModel
+
+@{
+    ViewData["Title"] = "Detalles del Producto";
+}
+
+<div class="container mt-4 pb-4">
+    <!-- Encabezado con fondo blanco, bordes sutiles y botón Volver delineado en azul -->
+    <div class="d-flex justify-content-between align-items-center mb-4 p-4 bg-white rounded-4 shadow-sm border">
+        <div>
+            <h1 class="display-5 mb-0 text-dark fw-bold">@ViewData["Title"]</h1>
+            <p class="text-muted mb-0">Vista detallada del producto seleccionado</p>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-primary">
+            <i class="bi bi-arrow-left-circle me-2"></i>Volver
+        </a>
+    </div>
+
+    <!-- Tarjeta de detalles con fondo blanco y bordes sutiles -->
+    <div class="card shadow-sm border bg-white text-dark">
+        <div class="card-body p-4">
+            <div class="row g-4">
+
+                <!-- Contenedor de la imagen con fondo claro sutil y centrado (contain) -->
+                <div class="col-md-4 d-flex align-items-center justify-content-center bg-light rounded p-3 border">
+                    @if (!string.IsNullOrEmpty(Model?.ImagenUrl))
+                    {
+                        <img src="@Model.ImagenUrl" alt="@Model.Nombre" class="img-fluid rounded shadow-sm" style="max-height: 350px; object-fit: contain;" />
+                    }
+                    else
+                    {
+                        <div class="text-center text-muted">
+                            <i class="bi bi-image" style="font-size: 4rem;"></i>
+                            <p class="mb-0">Sin imagen disponible</p>
+                        </div>
+                    }
+                </div>
+
+                <!-- Bloque de información del producto -->
+                <div class="col-md-8">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold text-dark">Nombre</label>
+                            <input class="form-control-plaintext border-bottom text-dark" value="@Model?.Nombre" readonly />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold text-dark">Precio</label>
+                            <input class="form-control-plaintext border-bottom text-primary fw-semibold fs-5" value="@String.Format("{0:C}", Model?.Precio)" readonly />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold text-dark">Categoría</label>
+                            <input class="form-control-plaintext border-bottom text-dark" value="@Model?.Categoria?.Nombre" readonly />
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label fw-bold text-dark">Descripción</label>
+                            <textarea class="form-control bg-light text-dark" rows="3" readonly>@Model?.Descripcion</textarea>
+                        </div>
+
+                        <!-- Botones de acción alineados al estilo del catálogo (sólidos: success y danger) -->
+                        <div class="col-12 d-flex gap-2 justify-content-end mt-4">
+                            <a asp-action="Edit" asp-route-id="@Model?.IdProducto" class="btn btn-success px-4">
+                                <i class="bi bi-pencil me-2"></i>Editar
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@Model?.IdProducto" class="btn btn-danger px-4">
+                                <i class="bi bi-trash me-2"></i>Eliminar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

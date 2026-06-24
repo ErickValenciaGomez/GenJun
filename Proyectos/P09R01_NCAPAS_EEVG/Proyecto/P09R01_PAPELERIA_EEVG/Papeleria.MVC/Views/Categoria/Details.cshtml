@@ -1,0 +1,42 @@
+@model Papeleria.MVC.Models.CategoriaModel
+
+@{
+    ViewData["Title"] = "Detalles de la Categoría";
+}
+
+<div class="container mt-4 pb-4">
+    <div class="d-flex justify-content-between align-items-center mb-4 p-4 bg-white rounded-4 shadow-sm border">
+        <div>
+            <h1 class="display-5 mb-0 text-dark fw-bold">@ViewData["Title"]</h1>
+            <p class="text-muted mb-0">Vista detallada de la categoría seleccionada</p>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-primary">
+            <i class="bi bi-arrow-left-circle me-2"></i>Volver
+        </a>
+    </div>
+
+    <div class="card shadow-sm border bg-white text-dark">
+        <div class="card-body p-4">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold text-dark">Id</label>
+                    <input class="form-control-plaintext border-bottom text-dark" value="@Model?.IdCategoria" readonly />
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-bold text-dark">Nombre</label>
+                    <input class="form-control-plaintext border-bottom text-dark" value="@Model?.Nombre" readonly />
+                </div>
+
+                <div class="col-12 d-flex gap-2 justify-content-end mt-4">
+                    <a asp-action="Edit" asp-route-id="@Model?.IdCategoria" class="btn btn-success px-4">
+                        <i class="bi bi-pencil me-2"></i>Editar
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@Model?.IdCategoria" class="btn btn-danger px-4">
+                        <i class="bi bi-trash me-2"></i>Eliminar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
