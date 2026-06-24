@@ -1,0 +1,54 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\TRNetwork\\GenJun\\Proyectos\\PROYECTOFINAL_EEVG\\Proyecto\\PROYECTOFINAL_EEVG\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{98417C6C-363D-4DB6-AF57-BBFCDAD2109B}|Papeleria.API\\Papeleria.API.csproj|c:\\trnetwork\\genjun\\proyectos\\proyectofinal_eevg\\proyecto\\proyectofinal_eevg\\papeleria.api\\controllers\\categoriascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{98417C6C-363D-4DB6-AF57-BBFCDAD2109B}|Papeleria.API\\Papeleria.API.csproj|solutionrelative:papeleria.api\\controllers\\categoriascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{98417C6C-363D-4DB6-AF57-BBFCDAD2109B}|Papeleria.API\\Papeleria.API.csproj|c:\\trnetwork\\genjun\\proyectos\\proyectofinal_eevg\\proyecto\\proyectofinal_eevg\\papeleria.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{98417C6C-363D-4DB6-AF57-BBFCDAD2109B}|Papeleria.API\\Papeleria.API.csproj|solutionrelative:papeleria.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\TRNetwork\\GenJun\\Proyectos\\PROYECTOFINAL_EEVG\\Proyecto\\PROYECTOFINAL_EEVG\\Papeleria.API\\Program.cs",
+              "RelativeDocumentMoniker": "Papeleria.API\\Program.cs",
+              "ToolTip": "C:\\TRNetwork\\GenJun\\Proyectos\\PROYECTOFINAL_EEVG\\Proyecto\\PROYECTOFINAL_EEVG\\Papeleria.API\\Program.cs",
+              "RelativeToolTip": "Papeleria.API\\Program.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-24T05:17:15.481Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "CategoriasController.cs",
+              "DocumentMoniker": "C:\\TRNetwork\\GenJun\\Proyectos\\PROYECTOFINAL_EEVG\\Proyecto\\PROYECTOFINAL_EEVG\\Papeleria.API\\Controllers\\CategoriasController.cs",
+              "RelativeDocumentMoniker": "Papeleria.API\\Controllers\\CategoriasController.cs",
+              "ToolTip": "C:\\TRNetwork\\GenJun\\Proyectos\\PROYECTOFINAL_EEVG\\Proyecto\\PROYECTOFINAL_EEVG\\Papeleria.API\\Controllers\\CategoriasController.cs",
+              "RelativeToolTip": "Papeleria.API\\Controllers\\CategoriasController.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABUAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-24T05:17:13.258Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
