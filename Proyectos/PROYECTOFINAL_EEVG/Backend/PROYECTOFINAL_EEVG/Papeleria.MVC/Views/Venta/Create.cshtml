@@ -1,0 +1,60 @@
+@model Papeleria.MVC.Models.VentaModel
+
+@{
+    ViewData["Title"] = "Crear Venta";
+}
+
+<div class="container mt-4 pb-4">
+    <div class="d-flex justify-content-between align-items-center mb-4 p-4 bg-white rounded-4 shadow-sm border">
+        <div>
+            <h1 class="display-5 mb-0 text-dark fw-bold">@ViewData["Title"]</h1>
+            <p class="text-muted mb-0">Registrar una nueva transacción en el sistema</p>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-secondary shadow-sm">
+            <i class="bi bi-arrow-left-circle me-2"></i>Volver a la lista
+        </a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-12">
+            <div class="card border rounded-4 shadow-sm bg-white text-dark p-4">
+                <div class="card-body">
+                    <form asp-action="Create" autocomplete="off">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="row g-4">
+                            <div class="col-12">
+                                <label asp-for="IdCliente" class="form-label fw-semibold text-dark">
+                                    <i class="bi bi-person me-1 text-muted"></i> Cliente
+                                </label>
+                                <select asp-for="IdCliente" asp-items="(SelectList)ViewBag.IdCliente" class="form-select form-select-lg border shadow-sm-hover">
+                                    <option value="">-- Seleccione un Cliente --</option>
+                                </select>
+                                <span asp-validation-for="IdCliente" class="text-danger small mt-1 d-block"></span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2 justify-content-end border-top pt-4 mt-4">
+                            <a asp-action="Index" class="btn btn-light btn-lg border px-4">
+                                Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-primary btn-lg shadow-sm px-4">
+                                <i class="bi bi-check-circle me-2"></i>Registrar Venta
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Corrección nativa para evitar bloqueos por comas y puntos en el input "Total"
+        $.validator.methods.number = function (value, element) {
+            return this.optional(element) || /^-?(?:\d+|\d{1,3}(?:[\s.,]\d{3})+)(?:[\.,]\d+)?$/.test(value);
+        }
+    </script>
+}

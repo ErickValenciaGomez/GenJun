@@ -11,9 +11,13 @@ public partial class Venta
 
     public decimal Total { get; set; }
 
-    public DateTime FechaModificacion { get; set; }
+    public DateTime? FechaModificacion { get; set; }
 
     public int IdVentaEstado { get; set; }
+
+    public int IdCliente { get; set; }
+
+    public virtual Cliente IdClienteNavigation { get; set; } = null!;
 
     public virtual VentaEstado IdVentaEstadoNavigation { get; set; } = null!;
 

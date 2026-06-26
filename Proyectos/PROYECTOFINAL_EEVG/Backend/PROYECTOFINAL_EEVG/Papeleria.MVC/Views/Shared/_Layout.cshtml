@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - PaperStore</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Papeleria.MVC.styles.css" asp-append-version="true" />
+
+    <style>
+            /* Solo se mantienen las clases estructurales que no manejan colores */
+            body {
+                display: flex;
+                flex-direction: column;
+                min-height: 100vh;
+            }
+
+            .sidebar-drawer {
+                width: 280px;
+            }
+
+            main {
+                flex: 1;
+            }
+    </style>
+</head>
+<body class="bg-light text-dark">
+    <header class="sticky-top">
+        <nav class="navbar navbar-light bg-white border-bottom shadow-sm mb-3">
+            <div class="container-fluid">
+                <div class="d-flex align-items-center">
+                    <button class="btn btn-outline-primary me-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarDrawer" aria-controls="sidebarDrawer">
+                        &#9776;
+                    </button>
+                    <a class="navbar-brand fw-bold text-primary" asp-area="" asp-controller="Home" asp-action="Index">PaperStore</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="offcanvas offcanvas-start sidebar-drawer bg-white text-dark border-end" tabindex="-1" id="sidebarDrawer" aria-labelledby="sidebarDrawerLabel">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title fw-bold text-dark" id="sidebarDrawerLabel">Menú Principal</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body p-0">
+            <ul class="nav nav-pills flex-column mb-auto p-3 gap-1">
+                <li class="nav-item">
+                    <a class="nav-link link-dark" asp-area="" asp-controller="Home" asp-action="Index">
+                        <i class="bi bi-house-door me-2 text-primary"></i> Inicio
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link link-dark" asp-area="" asp-controller="Categoria" asp-action="Index">
+                        <i class="bi bi-tag me-2 text-primary"></i> Categorías
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link link-dark" asp-area="" asp-controller="Producto" asp-action="Index">
+                        <i class="bi bi-box me-2 text-primary"></i> Productos
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link link-dark" asp-area="" asp-controller="Cliente" asp-action="Index">
+                        <i class="bi bi-file-person me-2 text-primary"></i> Clientes
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link link-dark" asp-area="" asp-controller="Venta" asp-action="Index">
+                        <i class="bi bi-bag me-2 text-primary"></i> Ventas
+                    </a>
+                </li>
+                <hr class="border-secondary-subtle" />
+                <li class="nav-item">
+                    <a class="nav-link link-dark" asp-area="" asp-controller="Home" asp-action="Privacy">
+                        <i class="bi bi-shield-lock me-2 text-primary"></i> Privacidad
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="container-fluid px-3 px-lg-4">
+        <main role="main" class="pb-5">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top mt-auto py-4 bg-white text-center">
+        <div class="container text-dark">
+            &copy; 2026 - Papeleria - <a class="text-primary text-decoration-none fw-semibold" asp-area="" asp-controller="Home" asp-action="Privacy">Política de Privacidad</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)</body>
+</html>

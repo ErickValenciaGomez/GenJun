@@ -1,0 +1,60 @@
+@model Papeleria.MVC.Models.CategoriaModel
+
+@{
+    ViewData["Title"] = "Detalles de la Categoría";
+}
+
+<div class="container mt-4 pb-4">
+    <!-- Encabezado de la página -->
+    <div class="d-flex justify-content-between align-items-center mb-4 p-4 bg-white rounded-4 shadow-sm border">
+        <div>
+            <h1 class="display-5 mb-0 text-dark fw-bold">@ViewData["Title"]</h1>
+            <p class="text-muted mb-0">Vista detallada de la categoría seleccionada</p>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-secondary shadow-sm">
+            <i class="bi bi-arrow-left-circle me-2"></i>Volver a la lista
+        </a>
+    </div>
+
+    <!-- Contenedor de la información -->
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-12">
+            <div class="card border rounded-4 shadow-sm bg-white text-dark p-4">
+                <div class="card-body">
+                    
+                    <!-- Encabezado interno de la tarjeta -->
+                    <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+                        <h4 class="fw-semibold text-dark mb-0">Datos de la Categoría</h4>
+                        <span class="badge bg-light text-dark border p-2 fs-6">
+                            ID: @Model?.IdCategoria
+                        </span>
+                    </div>
+
+                    <!-- Lista de detalles limpia -->
+                    <dl class="row g-4 mb-4">
+                        <dt class="col-sm-4 text-muted fw-semibold">
+                            <i class="bi bi-tag me-2 fs-5"></i>Nombre de Categoría
+                        </dt>
+                        <dd class="col-sm-8 text-dark fw-bold fs-4 mb-0">
+                            @Model?.Nombre
+                        </dd>
+                    </dl>
+
+                    <!-- Botones de Acción -->
+                    <div class="d-flex gap-2 justify-content-end border-top pt-4">
+                        <a asp-action="Index" class="btn btn-light btn-lg border px-4">
+                            Volver
+                        </a>
+                        <a asp-action="Edit" asp-route-id="@Model?.IdCategoria" class="btn btn-success btn-lg shadow-sm px-4">
+                            <i class="bi bi-pencil me-2"></i>Editar
+                        </a>
+                        <a asp-action="Delete" asp-route-id="@Model?.IdCategoria" class="btn btn-danger btn-lg shadow-sm px-4">
+                            <i class="bi bi-trash me-2"></i>Eliminar
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

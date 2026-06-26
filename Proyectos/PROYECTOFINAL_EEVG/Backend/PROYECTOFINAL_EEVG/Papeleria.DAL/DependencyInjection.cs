@@ -18,6 +18,8 @@ namespace Papeleria.DAL
 
             services.AddScoped<ICategoriaRepository, CategoriaRepository>();
             services.AddScoped<IProductoRepository, ProductoRepository>();
+            services.AddScoped<IVentaRepository, VentaRepository>();
+            services.AddScoped<IClienteRepository, ClienteRepository>();
 
             return services;
         }

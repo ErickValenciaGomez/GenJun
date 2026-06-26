@@ -1,0 +1,68 @@
+@model IEnumerable<Papeleria.MVC.Models.VentaModel>
+
+@{
+    ViewData["Title"] = "Ventas";
+}
+
+<div class="container mt-4 pb-4">
+    <div class="d-flex justify-content-between align-items-center mb-4 p-4 bg-white rounded-4 shadow-sm border">
+        <div>
+            <h1 class="display-5 mb-0 text-dark fw-bold">@ViewData["Title"]</h1>
+            <p class="text-muted mb-0">Gestión y administración de ventas de la papelería</p>
+        </div>
+        <a asp-action="Create" class="btn btn-outline-primary btn-lg shadow-sm">
+            <i class="bi bi-plus-circle me-2"></i>Registrar venta
+        </a>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        @if (Model != null && Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                <div class="col">
+                    <div class="card h-100 border shadow-sm transition-card bg-white text-dark rounded-4">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="badge bg-light text-dark border p-2">
+                                    ID Venta: @Html.DisplayFor(modelItem => item.IdVenta)
+                                </span>
+                                <i class="bi bi-receipt text-muted fs-4"></i>
+                            </div>
+
+                            <div class="mb-2">
+                                <small class="text-muted d-block text-uppercase small fw-semibold">Fecha de Emisión</small>
+                                <h5 class="card-title text-truncate fw-bold text-dark mb-0">
+                                    @Html.DisplayFor(modelItem => item.FechaCreacionLocal)
+                                </h5>
+                            </div>
+                        </div>
+
+                        <div class="card-footer bg-white border-0 pt-0 pb-4 px-4">
+                            <div class="d-flex gap-2 justify-content-end">
+                                <a asp-action="Details" asp-route-id="@item.IdVenta" class="btn btn-sm btn-outline-warning flex-grow-1 flex-md-grow-0 px-3">
+                                    <i class="bi bi-eye me-1"></i> Ver
+                                </a>
+                                <a asp-action="Edit" asp-route-id="@item.IdVenta" class="btn btn-sm btn-outline-success flex-grow-1 flex-md-grow-0 px-3">
+                                    <i class="bi bi-pencil me-1"></i> Editar
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.IdVenta" class="btn btn-sm btn-outline-danger flex-grow-1 flex-md-grow-0 px-3">
+                                    <i class="bi bi-trash me-1"></i> Eliminar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <div class="alert alert-light border text-center shadow-sm py-4 rounded-4" role="alert">
+                    <i class="bi bi-info-circle fs-3 d-block mb-2 text-muted"></i>
+                    <span class="text-dark">No se encontraron ventas registradas actualmente.</span>
+                </div>
+            </div>
+        }
+    </div>
+</div>

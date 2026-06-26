@@ -1,7 +1,9 @@
 ﻿using Papeleria.BLL.Domain;
 using Papeleria.BLL.Extension;
 using Papeleria.BLL.Services.Core;
+using Papeleria.DAL.Models;
 using Papeleria.DAL.Repositories.Core;
+using Papeleria.DAL.Repositories.Persistence;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -16,9 +18,19 @@ namespace Papeleria.BLL.Services.Persistence
             _productoRepository = productoRepository;
         }
 
+        public async Task<int> CountAsync()
+        {
+            return await _productoRepository.CountAsync();
+        }
+
         public async Task<IEnumerable<ProductoDomain>> GetAllAsync()
         {
             var productos = await _productoRepository.GetAllAsync();
+            return productos.ToDomainList();
+        }
+        public async Task<IEnumerable<ProductoDomain>> GetAllAsync(int page = 1)
+        {
+            var productos = await _productoRepository.GetAllAsync(page);
             return productos.ToDomainList();
         }
 
@@ -40,6 +52,7 @@ namespace Papeleria.BLL.Services.Persistence
             {
                 throw new InvalidOperationException("No se pudo insertar este producto");
             }
+            producto.IdProducto = entity.IdProducto;
             return filasAfectadas;
         }
 

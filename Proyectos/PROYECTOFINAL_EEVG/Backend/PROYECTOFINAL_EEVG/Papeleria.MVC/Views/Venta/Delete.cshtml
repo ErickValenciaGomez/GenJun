@@ -1,0 +1,93 @@
+@model Papeleria.MVC.Models.VentaModel
+
+@{
+    ViewData["Title"] = "Eliminar Venta";
+}
+
+<div class="container mt-4 pb-4">
+    <div class="d-flex justify-content-between align-items-center mb-4 p-4 bg-white rounded-4 shadow-sm border">
+        <div>
+            <h1 class="display-5 mb-0 text-dark fw-bold">@ViewData["Title"]</h1>
+            <p class="text-muted mb-0">Remover permanentemente un registro de transacción del sistema</p>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-secondary shadow-sm">
+            <i class="bi bi-arrow-left-circle me-2"></i>Volver a la lista
+        </a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-12">
+            <div class="alert alert-danger border-0 rounded-4 shadow-sm d-flex align-items-center mb-4 p-3" role="alert">
+                <i class="bi bi-exclamation-triangle-fill fs-3 me-3 text-danger"></i>
+                <div>
+                    <h5 class="alert-heading fw-bold mb-1">¿Está seguro de que desea eliminar esta venta?</h5>
+                    <p class="mb-0 small text-secondary">Esta acción es irreversible y podría afectar los reportes y el inventario vinculado.</p>
+                </div>
+            </div>
+
+            <div class="card border rounded-4 shadow-sm bg-white text-dark p-4">
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+                        <h4 class="fw-semibold text-dark mb-0">Datos de la Venta</h4>
+                        <span class="badge bg-light text-dark border p-2 fs-6">
+                            ID Venta: @Model?.IdVenta
+                        </span>
+                    </div>
+
+                    <dl class="row g-4 mb-4">
+                        <dt class="col-sm-4 text-muted fw-semibold">
+                            <i class="bi bi-calendar-plus me-2"></i> @Html.DisplayNameFor(model => model.FechaCreacion)
+                        </dt>
+                        <dd class="col-sm-8 text-dark fs-5 mb-0">
+                            @Model?.FechaCreacion
+                        </dd>
+
+                        <dt class="col-sm-4 text-muted fw-semibold">
+                            <i class="bi bi-calendar-check me-2"></i> @Html.DisplayNameFor(model => model.FechaModificacion)
+                        </dt>
+                        <dd class="col-sm-8 text-dark fs-5 mb-0">
+                            @Model?.FechaModificacion
+                        </dd>
+
+                        <dt class="col-sm-4 text-muted fw-semibold">
+                            <i class="bi bi-flag me-2"></i> @Html.DisplayNameFor(model => model.IdVentaEstado)
+                        </dt>
+                        <dd class="col-sm-8 text-dark fs-5 mb-0">
+                            <span class="badge bg-light text-secondary border px-3 py-2 rounded-pill">
+                                @Model.VentaEstado.Nombre
+                            </span>
+                        </dd>
+
+                        <dt class="col-sm-4 text-muted fw-semibold">
+                            <i class="bi bi-currency-dollar me-2"></i>@Html.DisplayNameFor(model => model.Total)
+                        </dt>
+                        <dd class="col-sm-8 text-danger fw-bold fs-3 mb-0">
+                            @Model?.Total.ToString("C")
+                        </dd>
+                    </dl>
+
+                    <form asp-action="Delete" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden" asp-for="IdVenta" />
+
+                        <div asp-validation-summary="ModelOnly" class="alert alert-warning border shadow-sm small mb-4 py-2 px-3 rounded-3" role="alert">
+                            <i class="bi bi-exclamation-circle-fill me-2"></i> <strong>No se pudo completar la acción:</strong>
+                        </div>
+
+                        <div class="d-flex gap-2 justify-content-end border-top pt-4">
+                            <a asp-action="Index" class="btn btn-light btn-lg border px-4">
+                                Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-danger btn-lg shadow-sm px-4">
+                                <i class="bi bi-trash me-2"></i>Confirmar Eliminación
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

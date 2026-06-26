@@ -1,0 +1,125 @@
+@model Papeleria.MVC.Models.ProductoModel
+
+@{
+    ViewData["Title"] = "Eliminar Producto";
+}
+
+<div class="container mt-4 pb-4">
+    <!-- Encabezado de la página -->
+    <div class="d-flex justify-content-between align-items-center mb-4 p-4 bg-white rounded-4 shadow-sm border">
+        <div>
+            <h1 class="display-5 mb-0 text-dark fw-bold">@ViewData["Title"]</h1>
+            <p class="text-muted mb-0">Remover permanentemente un artículo del catálogo</p>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-secondary shadow-sm">
+            <i class="bi bi-arrow-left-circle me-2"></i>Volver a la lista
+        </a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-12">
+            <!-- Mensaje de confirmación en formato de alerta -->
+            <div class="alert alert-danger border-0 rounded-4 shadow-sm d-flex align-items-center mb-4 p-3" role="alert">
+                <i class="bi bi-exclamation-triangle-fill fs-3 me-3 text-danger"></i>
+                <div>
+                    <h5 class="alert-heading fw-bold mb-1">¿Está seguro de que desea eliminar este producto?</h5>
+                    <p class="mb-0 small text-secondary">Esta acción es irreversible y removerá por completo el artículo de los inventarios activos.</p>
+                </div>
+            </div>
+
+            <!-- Ficha del Producto a Eliminar -->
+            <div class="card border rounded-4 shadow-sm bg-white text-dark p-4">
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+                        <h4 class="fw-semibold text-dark mb-0">Datos del Producto</h4>
+                        <span class="badge bg-light text-dark border p-2 fs-6">
+                            ID: @Model?.IdProducto
+                        </span>
+                    </div>
+
+                    <div class="row g-4 align-items-start">
+                        <!-- Contenedor de la imagen estilizado -->
+                        <div class="col-md-4 d-flex align-items-center justify-content-center bg-light rounded-4 p-3 border" style="min-height: 250px;">
+                            @if (!string.IsNullOrEmpty(Model?.ImagenUrl))
+                            {
+                                <img src="@Model.ImagenUrl" alt="@Model.Nombre" class="img-fluid rounded-3 shadow-sm border" style="max-height: 300px; object-fit: contain;" />
+                            }
+                            else
+                            {
+                                <div class="text-center text-muted py-4">
+                                    <i class="bi bi-image text-muted" style="font-size: 4rem;"></i>
+                                    <p class="mb-0 mt-2 small fw-medium">Sin imagen disponible</p>
+                                </div>
+                            }
+                        </div>
+
+                        <!-- Bloque de información usando estructura dl, dt, dd -->
+                        <div class="col-md-8">
+                            <dl class="row g-4 mb-0">
+                                <dt class="col-sm-4 text-muted fw-semibold">
+                                    <i class="bi bi-box-seam me-2"></i>@Html.DisplayNameFor(model => model.Nombre)
+                                </dt>
+                                <dd class="col-sm-8 text-dark fw-bold fs-4 mb-0">
+                                    @Model?.Nombre
+                                </dd>
+
+                                <dt class="col-sm-4 text-muted fw-semibold">
+                                    <i class="bi bi-currency-dollar me-2"></i>@Html.DisplayNameFor(model => model.Precio)
+                                </dt>
+                                <dd class="col-sm-8 text-danger fw-bold fs-4 mb-0">
+                                    @String.Format("{0:C}", Model?.Precio)
+                                </dd>
+
+                                <dt class="col-sm-4 text-muted fw-semibold">
+                                    <i class="bi bi-tag me-2"></i>Categoría
+                                </dt>
+                                <dd class="col-sm-8 text-dark fs-5 mb-0">
+                                    <span class="badge bg-light text-secondary border px-3 py-2 rounded-pill">
+                                        @Model?.Categoria?.Nombre
+                                    </span>
+                                </dd>
+
+                                <dt class="col-sm-4 text-muted fw-semibold">
+                                    <i class="bi bi-card-text me-2"></i>@Html.DisplayNameFor(model => model.Descripcion)
+                                </dt>
+                                <dd class="col-sm-8 text-dark fs-5 mb-0 text-break">
+                                    @if (!string.IsNullOrEmpty(Model?.Descripcion))
+                                    {
+                                        @Model.Descripcion
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted italic small fw-normal">Sin descripción registrada actualmente.</span>
+                                    }
+                                </dd>
+                            </dl>
+                        </div>
+                    </div>
+
+                    <!-- Formulario de Acción Destructiva con inputs ocultos -->
+                    <form asp-action="Delete" method="post">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <input asp-for="IdProducto" type="hidden" />
+                        <input asp-for="ImagenUrl" type="hidden" />
+                        <input asp-for="Nombre" type="hidden" />
+                        <input asp-for="Precio" type="hidden" />
+                        <input asp-for="Descripcion" type="hidden" />
+
+                        <div class="d-flex gap-2 justify-content-end border-top pt-4 mt-4">
+                            <a asp-action="Index" class="btn btn-light btn-lg border px-4">
+                                Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-danger btn-lg shadow-sm px-4">
+                                <i class="bi bi-trash me-2"></i>Confirmar Eliminación
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Papeleria.DAL")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+109c7ff09f2e0dccd3042a3e5d464e1b71269fd8")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f4d90eb8be06c09a1bd37ff5814f11d0021598c5")]
 [assembly: System.Reflection.AssemblyProductAttribute("Papeleria.DAL")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Papeleria.DAL")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

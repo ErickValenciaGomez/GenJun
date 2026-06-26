@@ -1,0 +1,82 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="container mt-4 pb-4">
+    <div class="p-5 mb-4 bg-white rounded-4 shadow-sm border">
+        <div class="container-fluid py-2">
+            <h1 class="display-5 fw-bold text-dark mb-2">
+                <i class="bi bi-shop text-primary me-2"></i>Sistema de Gestión Papelera
+            </h1>
+            <p class="col-md-9 fs-5 text-muted">
+                Bienvenido al panel de control. Desde aquí puedes administrar el inventario de productos, revisar categorías y agilizar la operación diaria de la papelería.
+            </p>
+            <hr class="my-4 text-secondary opacity-25">
+            <div class="d-flex flex-wrap gap-2">
+                <a asp-controller="Producto" asp-action="Index" class="btn btn-primary btn-lg shadow-sm">
+                    <i class="bi bi-box-seam me-2"></i>Ver Catálogo
+                </a>
+                <a asp-controller="Producto" asp-action="Create" class="btn btn-outline-primary btn-lg">
+                    <i class="bi bi-plus-circle me-2"></i>Nuevo Producto
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="card h-100 border shadow-sm transition-card bg-white text-dark">
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-primary bg-opacity-10 p-3 rounded-3 text-primary me-3">
+                            <i class="bi bi-journal-bookmark fs-3"></i>
+                        </div>
+                        <h5 class="card-title mb-0 fw-semibold text-dark">Productos</h5>
+                    </div>
+                    <p class="card-text text-muted small flex-grow-1">
+                        Consulta la lista completa de artículos escolares, de oficina y de regalo. Controla precios y descripciones.
+                    </p>
+                    <a asp-controller="Producto" asp-action="Index" class="btn btn-sm btn-link text-primary p-0 mt-2 text-start fw-medium stretched-link text-decoration-none">
+                        Ir al inventario <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 border shadow-sm transition-card bg-white text-dark">
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-success bg-opacity-10 p-3 rounded-3 text-success me-3">
+                            <i class="bi bi-tags fs-3"></i>
+                        </div>
+                        <h5 class="card-title mb-0 fw-semibold text-dark">Categorías</h5>
+                    </div>
+                    <p class="card-text text-muted small flex-grow-1">
+                        Organiza tus productos por secciones (útiles, tecnología, manualidades) para facilitar su localización en el sistema.
+                    </p>
+                    <a asp-controller="Categoria" asp-action="Index" class="btn btn-sm btn-link text-success p-0 mt-2 text-start fw-medium stretched-link text-decoration-none">
+                        Administrar secciones <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 border shadow-sm transition-card bg-white text-dark">
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-primary bg-opacity-10 p-3 rounded-3 text-primary me-3">
+                            <i class="bi bi-printer fs-3"></i>
+                        </div>
+                        <h5 class="card-title mb-0 fw-semibold text-dark">Servicios y Control</h5>
+                    </div>
+                    <p class="card-text text-muted small flex-grow-1">
+                        Accesos rápidos para la gestión operativa interna del mostrador y herramientas digitales integradas.
+                    </p>
+                    <span class="text-muted small mt-2"><i class="bi bi-check-circle-fill text-success me-1"></i>Sistema Operativo</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

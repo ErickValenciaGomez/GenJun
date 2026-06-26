@@ -41,7 +41,7 @@ BEGIN TRANSACTION
 			BEGIN
 				CREATE TABLE dbo.Producto(
 					IdProducto INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Producto PRIMARY KEY,
-					Nombre NVARCHAR(50) NOT NULL,
+					Nombre NVARCHAR(100) NOT NULL,
 					ImagenURL NVARCHAR(200) NULL,
 					Precio MONEY NOT NULL,
 					Descripcion NVARCHAR(200) NULL,
@@ -52,6 +52,33 @@ BEGIN TRANSACTION
 		ELSE
 			BEGIN
 				PRINT 'La tabla dbo.Producto ya existe.'
+			END
+		COMMIT TRANSACTION -- CONFIRMAR CAMBIOS
+	END TRY
+	BEGIN CATCH
+		IF @@TRANCOUNT > 0
+			ROLLBACK TRANSACTION
+		THROW
+	END CATCH
+GO
+
+-- COMMIT Y ROLLBACK
+BEGIN TRANSACTION
+	BEGIN TRY
+		--VALIDACIONES
+		IF OBJECT_ID('dbo.Cliente', 'U') IS NULL
+			BEGIN
+				CREATE TABLE dbo.Cliente(
+					IdCliente INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Cliente PRIMARY KEY,
+					Nombre NVARCHAR(100) NOT NULL,
+					Telefono NVARCHAR(15) NULL,
+					Correo NVARCHAR(100) NULL
+				);
+				PRINT 'Tabla dbo.Cliente creada correctamente.'
+			END
+		ELSE
+			BEGIN
+				PRINT 'La tabla dbo.Cliente ya existe.'
 			END
 		COMMIT TRANSACTION -- CONFIRMAR CAMBIOS
 	END TRY
@@ -98,8 +125,9 @@ BEGIN TRANSACTION
 					IdVenta INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Venta PRIMARY KEY,
 					FechaCreacion DATETIME NOT NULL CONSTRAINT DF_Venta_FechaCreacion DEFAULT GETDATE(),
 					Total MONEY NOT NULL,
-					FechaModificacion DATETIME NOT NULL,
-					IdVentaEstado INT NOT NULL CONSTRAINT FK_Venta_VentaEstado FOREIGN KEY REFERENCES VentaEstado(IdVentaEstado)
+					FechaModificacion DATETIME NULL,
+					IdVentaEstado INT NOT NULL CONSTRAINT FK_Venta_VentaEstado FOREIGN KEY REFERENCES VentaEstado(IdVentaEstado),
+					IdCliente INT NOT NULL CONSTRAINT FK_Venta_Cliente FOREIGN KEY REFERENCES Cliente(IdCliente)
 				);
 				PRINT 'Tabla dbo.Venta creada correctamente.'
 			END

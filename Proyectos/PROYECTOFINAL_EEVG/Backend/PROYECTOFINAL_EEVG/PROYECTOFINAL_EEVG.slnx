@@ -1,5 +1,5 @@
 <Solution>
-  <Project Path="Papeleria.API/Papeleria.API.csproj" Id="98417c6c-363d-4db6-af57-bbfcdad2109b" />
   <Project Path="Papeleria.BLL/Papeleria.BLL.csproj" Id="022bca71-4dec-4284-a7f0-42d9ef8bb96a" />
   <Project Path="Papeleria.DAL/Papeleria.DAL.csproj" Id="c6ea7d92-120a-4fed-a146-41c5f52b540d" />
+  <Project Path="Papeleria.MVC/Papeleria.MVC.csproj" />
 </Solution>

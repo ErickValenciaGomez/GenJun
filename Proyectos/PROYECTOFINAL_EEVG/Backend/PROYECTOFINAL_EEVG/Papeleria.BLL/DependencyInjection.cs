@@ -18,6 +18,8 @@ namespace Papeleria.BLL
             // 2. Registra los servicios propios de la BLL
             services.AddTransient<ICategoriaService, CategoriaService>();
             services.AddTransient<IProductoService, ProductoService>();
+            services.AddTransient<IVentaService, VentaService>();
+            services.AddTransient<IClienteService, ClienteService>();
 
             return services;
         }

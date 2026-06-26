@@ -1,0 +1,100 @@
+@model Papeleria.MVC.Models.ProductoModel
+
+@{
+    ViewData["Title"] = "Crear Producto";
+}
+
+<div class="container mt-4 pb-4">
+    <!-- Encabezado de la página -->
+    <div class="d-flex justify-content-between align-items-center mb-4 p-4 bg-white rounded-4 shadow-sm border">
+        <div>
+            <h1 class="display-5 mb-0 text-dark fw-bold">@ViewData["Title"]</h1>
+            <p class="text-muted mb-0">Formulario para registrar un nuevo producto en el catálogo</p>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-secondary shadow-sm">
+            <i class="bi bi-arrow-left-circle me-2"></i>Volver a la lista
+        </a>
+    </div>
+
+    <!-- Formulario dentro de una Tarjeta Estilizada y Centrada -->
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-12">
+            <div class="card border rounded-4 shadow-sm bg-white text-dark p-4">
+                <div class="card-body">
+                    <form asp-action="Create" method="post" autocomplete="off">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="row g-4">
+                            <!-- Campo: Nombre -->
+                            <div class="col-md-6">
+                                <label asp-for="Nombre" class="form-label fw-semibold text-dark">
+                                    <i class="bi bi-box-seam me-1 text-muted"></i> Nombre del Producto
+                                </label>
+                                <input asp-for="Nombre" class="form-control form-control-lg border shadow-sm-hover" placeholder="Ej. Tijeras de Acero Inoxidable" />
+                                <span asp-validation-for="Nombre" class="text-danger small mt-1 d-block"></span>
+                            </div>
+
+                            <!-- Campo: Precio -->
+                            <div class="col-md-6">
+                                <label asp-for="Precio" class="form-label fw-semibold text-dark">
+                                    <i class="bi bi-currency-dollar me-1 text-muted"></i> Precio al Público
+                                </label>
+                                <input asp-for="Precio" asp-format="{0:F2}" type="number" step="0.01" class="form-control form-control-lg border shadow-sm-hover" placeholder="0.00" />
+                                <span asp-validation-for="Precio" class="text-danger small mt-1 d-block"></span>
+                            </div>
+
+                            <!-- Campo: Categoría -->
+                            <div class="col-md-12">
+                                <label asp-for="IdCategoria" class="form-label fw-semibold text-dark">
+                                    <i class="bi bi-tag me-1 text-muted"></i> Categoría Asignada
+                                </label>
+                                <select asp-for="IdCategoria" asp-items="(SelectList)ViewBag.IdCategoria" class="form-select form-select-lg border shadow-sm-hover">
+                                    <option value="">-- Seleccione una Categoría --</option>
+                                </select>
+                                <span asp-validation-for="IdCategoria" class="text-danger small mt-1 d-block"></span>
+                            </div>
+
+                            <!-- Campo: URL de la Imagen -->
+                            <div class="col-12">
+                                <label asp-for="ImagenUrl" class="form-label fw-semibold text-dark">
+                                    <i class="bi bi-image me-1 text-muted"></i> URL de la Imagen
+                                </label>
+                                <input asp-for="ImagenUrl" class="form-control form-control-lg border shadow-sm-hover" placeholder="Ej. https://ejemplo.com/imagen.jpg" />
+                                <span asp-validation-for="ImagenUrl" class="text-danger small mt-1 d-block"></span>
+                            </div>
+
+                            <!-- Campo: Descripción -->
+                            <div class="col-12">
+                                <label asp-for="Descripcion" class="form-label fw-semibold text-dark">
+                                    <i class="bi bi-card-text me-1 text-muted"></i> Descripción del Producto
+                                </label>
+                                <textarea asp-for="Descripcion" class="form-control form-control-lg border shadow-sm-hover" rows="3" placeholder="Detalles específicos del artículo o especificaciones técnicas..."></textarea>
+                                <span asp-validation-for="Descripcion" class="text-danger small mt-1 d-block"></span>
+                            </div>
+                        </div>
+
+                        <!-- Botones de Acción -->
+                        <div class="d-flex gap-2 justify-content-end border-top pt-4 mt-4">
+                            <a asp-action="Index" class="btn btn-light btn-lg border px-4">
+                                Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-primary btn-lg shadow-sm px-4">
+                                <i class="bi bi-plus-circle me-2"></i>Registrar Producto
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Corrección necesaria para evitar conflictos con comas y puntos decimales en jquery.validate
+        $.validator.methods.number = function (value, element) {
+            return this.optional(element) || /^-?(?:\d+|\d{1,3}(?:[\s.,]\d{3})+)(?:[\.,]\d+)?$/.test(value);
+        }
+    </script>
+}

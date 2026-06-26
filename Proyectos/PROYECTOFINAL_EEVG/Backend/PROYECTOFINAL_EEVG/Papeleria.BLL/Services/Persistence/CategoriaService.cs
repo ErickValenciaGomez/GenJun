@@ -17,9 +17,19 @@ namespace Papeleria.BLL.Services.Persistence
             _categoriaRepository = categoriaRepository;
         }
 
+        public async Task<int> CountAsync()
+        {
+            return await _categoriaRepository.CountAsync();
+        }
+
         public async Task<IEnumerable<CategoriaDomain>> GetAllAsync()
         {
             var categorias = await _categoriaRepository.GetAllAsync();
+            return categorias.ToDomainList();
+        }
+        public async Task<IEnumerable<CategoriaDomain>> GetAllAsync(int page = 1, int pageSize = 10)
+        {
+            var categorias = await _categoriaRepository.GetAllAsync(page, pageSize);
             return categorias.ToDomainList();
         }
         public async Task<CategoriaDomain> GetByIdAsync(int idCategoria)
@@ -40,6 +50,7 @@ namespace Papeleria.BLL.Services.Persistence
             {
                 throw new InvalidOperationException("No se pudo insertar este producto");
             }
+            categoria.IdCategoria = entity.IdCategoria;
             return filasAfectadas;
         }
 

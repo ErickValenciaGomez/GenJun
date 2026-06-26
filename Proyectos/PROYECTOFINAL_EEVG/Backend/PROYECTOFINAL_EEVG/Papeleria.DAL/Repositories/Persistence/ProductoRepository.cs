@@ -10,13 +10,30 @@ namespace Papeleria.DAL.Repositories.Persistence
     public class ProductoRepository : IProductoRepository
     {
         private readonly PapeleriaContext _context;
-       public ProductoRepository(PapeleriaContext context) {
+        private readonly int pageSize = 10;
+        public ProductoRepository(PapeleriaContext context) {
             _context = context;
        }
 
+        public async Task<int> CountAsync()
+        {
+            return await _context.Producto.CountAsync();
+        }
+
         public async Task<IEnumerable<Producto>> GetAllAsync()
         {
-            return await _context.Producto.Include(producto => producto.IdCategoriaNavigation).ToListAsync();
+            return await _context.Producto
+                .Include(producto => producto.IdCategoriaNavigation)
+                .ToListAsync();
+        }
+
+        public async Task<IEnumerable<Producto>> GetAllAsync(int page = 1)
+        {
+            return await _context.Producto
+                .Include(producto => producto.IdCategoriaNavigation)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync();
         }
 
         public async Task<Producto?> GetByIdAsync(int idProducto)

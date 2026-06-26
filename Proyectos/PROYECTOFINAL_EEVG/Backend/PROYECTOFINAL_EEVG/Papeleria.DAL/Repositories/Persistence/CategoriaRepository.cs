@@ -10,14 +10,28 @@ namespace Papeleria.DAL.Repositories.Persistence
     public class CategoriaRepository : ICategoriaRepository
     {
         private readonly PapeleriaContext _context;
+        private readonly int pageSize = 10;
         public CategoriaRepository(PapeleriaContext context)
         {
             _context = context;
         }
 
+        public async Task<int> CountAsync()
+        {
+            return await _context.Categoria.CountAsync();
+        }
+
         public async Task<IEnumerable<Categoria>> GetAllAsync()
         {
             return await _context.Categoria.ToListAsync();
+        }
+
+        public async Task<IEnumerable<Categoria>> GetAllAsync(int page = 1, int pageSize = 10)
+        {
+            return await _context.Categoria
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync();
         }
 
         public async Task<Categoria?> GetByIdAsync(int idCategoria)

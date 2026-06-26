@@ -1,0 +1,80 @@
+@model Papeleria.MVC.Models.VentaModel
+
+@{
+    ViewData["Title"] = "Detalles de Venta";
+}
+
+<div class="container mt-4 pb-4">
+    <!-- Encabezado de la página -->
+    <div class="d-flex justify-content-between align-items-center mb-4 p-4 bg-white rounded-4 shadow-sm border">
+        <div>
+            <h1 class="display-5 mb-0 text-dark fw-bold">@ViewData["Title"]</h1>
+            <p class="text-muted mb-0">Información detallada de la transacción y artículos solicitados</p>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-secondary shadow-sm">
+            <i class="bi bi-arrow-left-circle me-2"></i>Volver a la lista
+        </a>
+    </div>
+
+    <!-- Bloque Principal de Información -->
+    <div class="card border rounded-4 shadow-sm bg-white text-dark p-4 mb-4">
+        <div class="card-body">
+
+            <!-- Encabezado interno de la tarjeta -->
+            <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+                <h4 class="fw-semibold text-dark mb-0">Ficha de la Venta</h4>
+                <span class="badge bg-light text-dark border p-2 fs-6">
+                    ID Venta: @Model.IdVenta
+                </span>
+            </div>
+
+            <!-- Lista de datos estructurada con iconos -->
+            <dl class="row g-4 mb-0">
+                <dt class="col-sm-4 col-md-3 text-muted fw-semibold">
+                    <i class="bi bi-calendar-plus me-2"></i> @Html.DisplayNameFor(model => model.FechaCreacion)
+                </dt>
+                <dd class="col-sm-8 col-md-9 text-dark fs-5 mb-0">
+                    @Model.FechaCreacionLocal
+                </dd>
+
+                <dt class="col-sm-4 col-md-3 text-muted fw-semibold">
+                    <i class="bi bi-calendar-check me-2"></i>@Html.DisplayNameFor(model => model.FechaModificacion)
+                </dt>
+                <dd class="col-sm-8 col-md-9 text-dark fs-5 mb-0">
+                    @(Model.FechaModificacion.HasValue ? Model.FechaModificacion.Value.ToString("dd/MM/yyyy HH:mm") : "-")
+                </dd>
+
+                <dt class="col-sm-4 col-md-3 text-muted fw-semibold">
+                    <i class="bi bi-flag me-2"></i>@Html.DisplayNameFor(model => model.IdVentaEstado)
+                </dt>
+                <dd class="col-sm-8 col-md-9 text-dark fs-5 mb-0">
+                    <span class="badge bg-light text-secondary border px-3 py-2 rounded-pill">
+                        @Model.VentaEstado.Nombre
+                    </span>
+                </dd>
+
+                <dt class="col-sm-4 col-md-3 text-muted fw-semibold">
+                    <i class="bi bi-currency-dollar me-2"></i>@Html.DisplayNameFor(model => model.Total)
+                </dt>
+                <dd class="col-sm-8 col-md-9 text-success fw-bold fs-3 mb-0">
+                    @Model.Total.ToString("C")
+                </dd>
+            </dl>
+        </div>
+    </div>
+
+    <!-- Sección de Productos Vinculados (Vista Parcial) -->
+    <div class="mb-4">
+        <partial name="~/Views/VentaProducto/Index.cshtml" model="Model.Productos" />
+    </div>
+
+    <!-- Botones de Acción Inferiores integrados al panel -->
+    <div class="d-flex gap-2 justify-content-end border-top pt-4">
+        <a asp-action="Index" class="btn btn-light btn-lg border px-4">
+            Volver
+        </a>
+        <a asp-action="Edit" asp-route-id="@Model.IdVenta" class="btn btn-success btn-lg shadow-sm px-4">
+            <i class="bi bi-pencil me-2"></i>Editar Venta
+        </a>
+    </div>
+</div>
